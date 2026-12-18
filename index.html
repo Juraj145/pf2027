@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PF 2027 · Juraj Jablonický</title>
+<meta name="claude:search" content="Interaktívna vianočná a novoročná pohľadnica PF 2027 s rozšírenou realitou. Po namierení kamery na pohľadnicu z nej vyrastie 3D vianočný stromček, padá sneh a svietia ohňostroje. Obsahuje aj 3D zobrazenie bez kamery a prepínač jazykov SK, EN, PL.">
+<meta name="theme-color" content="#0b1a33">
+<style>
+@font-face{font-family:GV;src:url(https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/files/great-vibes-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:GV;src:url(https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/files/great-vibes-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:PFD;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:PFD;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:PFD;font-style:italic;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:PFD;font-style:italic;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:MS;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/files/montserrat-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:MS;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/files/montserrat-latin-500-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b1a33;color:#f6ead0;font-family:MS,system-ui,sans-serif;overflow:hidden}
+#ar,#view{position:fixed;inset:0}
+#ar video{object-fit:cover}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;
+ background:radial-gradient(ellipse at 30% 25%,#1b3a6b,#0b1a33 60%,#050b18);z-index:10;transition:opacity .5s}
+.screen.hide{opacity:0;pointer-events:none}
+h1{font:400 clamp(46px,12vw,76px)/1 GV;color:#f7e3b0;margin:0 0 4px;text-shadow:0 0 18px #f7c86e55}
+.pf{font:700 clamp(40px,11vw,64px)/1 PFD;letter-spacing:3px;background:linear-gradient(#fff1c9,#d9a945 60%,#b07a22);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:22px}
+.langs{display:flex;gap:10px;margin:6px 0 22px}
+.langs button{background:transparent;border:1.5px solid #d9a94588;color:#f3dca2;border-radius:30px;padding:8px 16px;font:500 14px MS;letter-spacing:1px;cursor:pointer}
+.langs button.on{background:#d9a945;color:#0b1a33;border-color:#d9a945}
+.btn{display:block;width:min(320px,86vw);margin:7px 0;padding:16px 20px;border-radius:40px;border:0;font:500 16px MS;letter-spacing:.5px;cursor:pointer}
+.primary{background:linear-gradient(#f5d98a,#d9a945);color:#0b1a33;box-shadow:0 6px 24px #d9a94555}
+.ghost{background:transparent;color:#f3dca2;border:1.5px solid #d9a94588}
+p.hint{max-width:360px;font-size:14px;line-height:1.55;color:#b9c6dc;margin:16px 0 0}
+#tip{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:5;background:#0b1a33cc;border:1px solid #d9a94566;color:#f3dca2;
+ padding:12px 20px;border-radius:30px;font-size:14px;white-space:nowrap;backdrop-filter:blur(6px);transition:opacity .4s}
+#tip.hide{opacity:0}
+#frame{position:fixed;left:50%;top:46%;width:min(78vw,520px);aspect-ratio:3/2;transform:translate(-50%,-50%);border:2px dashed #f3dca2aa;border-radius:14px;z-index:4;transition:opacity .4s;animation:pulse 1.8s infinite}
+#frame.hide{opacity:0;animation:none}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.04)}}
+#back{position:fixed;top:14px;left:14px;z-index:6;background:#0b1a33cc;border:1px solid #d9a94566;color:#f3dca2;border-radius:24px;padding:8px 14px;font:500 13px MS;display:none}
+.spin{width:38px;height:38px;border:3px solid #d9a94544;border-top-color:#d9a945;border-radius:50%;animation:r 1s linear infinite;margin:18px auto}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+<script type="importmap">
+{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+ "mindar-image-three":"https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"}}
+</script>
+</head>
+<body>
+<div id="ar"></div><div id="view"></div>
+<div id="frame" class="hide"></div>
+<div id="tip" class="hide"></div>
+<button id="back"></button>
+
+<div class="screen" id="start">
+ <h1 id="t-title">Veselé Vianoce</h1>
+ <div class="pf">PF 2027</div>
+ <div class="langs">
+  <button data-l="sk" class="on">SK</button><button data-l="en">EN</button><button data-l="pl">PL</button>
+ </div>
+ <button class="btn primary" id="go-ar"></button>
+ <button class="btn ghost" id="go-3d"></button>
+ <p class="hint" id="t-hint"></p>
+</div>
+<div class="screen hide" id="loading"><div class="spin"></div><div id="t-load"></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const T={
+ sk:{title:'Veselé Vianoce',ar:'Spustiť AR kameru',v3d:'Zobraziť v 3D bez kamery',
+  hint:'Otvorte e-mail s pohľadnicou na počítači a namierte naň kameru mobilu. Pohľadnica ožije.',
+  load:'Spúšťam kameru…',aim:'Namierte kameru na pohľadnicu',back:'← Späť',drag:'Potiahnutím otočíte scénu',
+  greet:['Spokojné prežitie vianočných sviatkov','a všetko dobré do Nového roka 2027'],
+  err:'Kameru sa nepodarilo spustiť. Povoľte prístup ku kamere, alebo zvoľte 3D zobrazenie.'},
+ en:{title:'Merry Christmas',ar:'Start AR camera',v3d:'View in 3D (no camera)',
+  hint:'Open the e-mail with the card on a computer and point your phone camera at it. The card comes to life.',
+  load:'Starting camera…',aim:'Point the camera at the card',back:'← Back',drag:'Drag to rotate the scene',
+  greet:['Wishing you a peaceful Christmas','and all the best in the New Year 2027'],
+  err:'The camera could not be started. Allow camera access, or choose the 3D view.'},
+ pl:{title:'Wesołych Świąt',ar:'Uruchom kamerę AR',v3d:'Zobacz w 3D bez kamery',
+  hint:'Otwórz e-mail z kartką na komputerze i skieruj na nią aparat telefonu. Kartka ożyje.',
+  load:'Uruchamiam kamerę…',aim:'Skieruj aparat na kartkę',back:'← Wstecz',drag:'Przeciągnij, aby obrócić scenę',
+  greet:['Spokojnych Świąt Bożego Narodzenia','i wszystkiego najlepszego w Nowym Roku 2027'],
+  err:'Nie udało się uruchomić kamery. Zezwól na dostęp do aparatu lub wybierz widok 3D.'}};
+let L=(navigator.language||'sk').slice(0,2);if(!T[L])L=L==='cs'?'sk':'en';
+const $=id=>document.getElementById(id);
+function applyLang(){const t=T[L];document.documentElement.lang=L;$('t-title').textContent=t.title;$('go-ar').textContent=t.ar;$('go-3d').textContent=t.v3d;$('t-hint').textContent=t.hint;$('t-load').textContent=t.load;$('back').textContent=t.back;
+ document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===L))}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.l;applyLang()});
+applyLang();
+const tip=(txt)=>{const e=$('tip');if(txt){e.textContent=txt;e.classList.remove('hide')}else e.classList.add('hide')};
+
+// ---------- helpers ----------
+const H=1000/1500;                     // card height when width = 1
+const cx=x=>x/1500-.5, cy=y=>(.5-y/1000)*H;
+async function fonts(){try{await Promise.all(['400 60px GV','700 60px PFD','italic 30px PFD','500 20px MS'].map(f=>document.fonts.load(f,'ŚżčýąěÁ')))}catch(e){}}
+function textTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+function goldGrad(g,y0,y1){const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'#fff3cf');gr.addColorStop(.55,'#e2b24f');gr.addColorStop(1,'#a8721d');return gr}
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const elastic=t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*2.094)+1;
+
+// ---------- the animated scene (shared by AR and 3D view) ----------
+function buildScene(root){
+ const G=new THREE.Group();root.add(G);
+ const upd=[];let t0=null;
+
+ // --- Christmas tree
+ const tree=new THREE.Group();tree.position.set(cx(330),cy(860),.1);G.add(tree);
+ const green=new THREE.MeshStandardMaterial({color:0x1d6b3e,roughness:.7,flatShading:true,side:THREE.DoubleSide,emissive:0x0a2a15});
+ const spinG=new THREE.Group();tree.add(spinG);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,.06,10),new THREE.MeshStandardMaterial({color:0x6b4a2b,roughness:.9}));trunk.position.y=.03;tree.add(trunk);
+ const tiers=[[.17,.2,.11],[.14,.17,.22],[.105,.14,.32],[.07,.11,.41]];
+ tiers.forEach(([r,h,y])=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,18,1,true),green);m.position.y=y;spinG.add(m)});
+ // star
+ const shape=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?.014:.034,a=i/10*Math.PI*2+Math.PI/2;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y)}
+ const star=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.01,bevelEnabled:true,bevelSize:.003,bevelThickness:.003,bevelSegments:2}),
+  new THREE.MeshStandardMaterial({color:0xffd56a,emissive:0xffb020,emissiveIntensity:.9,metalness:.6,roughness:.25}));
+ star.geometry.center();star.position.y=.505;tree.add(star);
+ const starLight=new THREE.PointLight(0xffd27a,1.2,.8,1.5);starLight.position.y=.5;tree.add(starLight);
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:textTex(128,128,(g)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,230,160,.9)');r.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+ halo.scale.set(.2,.2,1);halo.position.y=.505;tree.add(halo);
+ // ornaments + lights spiralling around tree
+ const ornCols=[0xc62828,0xe0b04e,0x1f8a5b,0xc62828,0xe0b04e,0x2f6fd0];const orns=[];
+ for(let i=0;i<34;i++){const f=i/34,y=.08+f*.36,r=(.17*(1-f*.86))+.004,a=i*2.35;
+  const col=ornCols[i%ornCols.length];
+  const m=new THREE.Mesh(new THREE.SphereGeometry(i%3?.0085:.012,14,10),new THREE.MeshStandardMaterial({color:col,metalness:.7,roughness:.2,emissive:col,emissiveIntensity:.15}));
+  m.position.set(Math.cos(a)*r,y-.02+(i%3)*.01,Math.sin(a)*r);spinG.add(m);orns.push(m)}
+ const bulbs=new THREE.Group();spinG.add(bulbs);const bulbMats=[];
+ for(let i=0;i<70;i++){const f=i/70,y=.07+f*.39,r=.175*(1-f*.86)+.006,a=f*Math.PI*2*5;
+  const mat=new THREE.MeshBasicMaterial({color:0xfff2b0});bulbMats.push(mat);const b=new THREE.Mesh(new THREE.SphereGeometry(.0045,8,6),mat);b.position.set(Math.cos(a)*r,y,Math.sin(a)*r);bulbs.add(b)}
+ tree.scale.setScalar(.0001);
+ upd.push(t=>{const k=elastic((t-.2)/1.6);tree.scale.setScalar(Math.max(k,.0001));spinG.rotation.y=t*.35;star.rotation.y=Math.sin(t*1.3)*.5;
+  halo.material.opacity=.7+Math.sin(t*3)*.3;bulbMats.forEach((m,i)=>m.color.setHSL(.12,1,.55+.4*Math.max(0,Math.sin(t*4+i*1.7))));
+  orns.forEach((o,i)=>o.material.emissiveIntensity=.12+.25*Math.max(0,Math.sin(t*2+i)))});
+
+ // --- gifts
+ const gifts=[[cx(185),0xb71c1c,.07],[cx(470),0x1565c0,.06],[cx(545),0x2e7d32,.045]];
+ gifts.forEach(([x,col,s],i)=>{const g=new THREE.Group();g.position.set(x,cy(890),.16);G.add(g);
+  const box=new THREE.Mesh(new THREE.BoxGeometry(s,s*.8,s),new THREE.MeshStandardMaterial({color:col,roughness:.5}));box.position.y=s*.4;g.add(box);
+  const gold=new THREE.MeshStandardMaterial({color:0xe0b04e,metalness:.8,roughness:.25});
+  const r1=new THREE.Mesh(new THREE.BoxGeometry(s*1.02,s*.82,s*.18),gold);r1.position.y=s*.4;g.add(r1);
+  const r2=new THREE.Mesh(new THREE.BoxGeometry(s*.18,s*.82,s*1.02),gold);r2.position.y=s*.4;g.add(r2);
+  const bow=new THREE.Mesh(new THREE.TorusKnotGeometry(s*.12,s*.04,40,6,2,3),gold);bow.position.y=s*.86;g.add(bow);
+  g.scale.setScalar(.0001);
+  upd.push(t=>{const k=elastic((t-1-i*.25)/1.2);g.scale.setScalar(Math.max(k,.0001));g.position.y=cy(890)+Math.abs(Math.sin(t*2.2+i))*.012*k;g.rotation.y=Math.sin(t*.8+i)*.4})});
+
+ // --- "PF 2027" floating sign
+ const pfTex=textTex(1024,300,(g,w,h)=>{g.font='700 220px PFD';g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(255,200,90,.6)';g.shadowBlur=30;g.fillStyle=goldGrad(g,40,260);g.fillText('PF 2027',w/2,h/2+10)});
+ const pf=new THREE.Mesh(new THREE.PlaneGeometry(.56,.164),new THREE.MeshBasicMaterial({map:pfTex,transparent:true,depthWrite:false}));
+ pf.position.set(cx(1040),H/2+.07,.02);G.add(pf);
+ upd.push(t=>{const k=ease((t-.6)/1.2);pf.position.z=.02+k*.12;pf.position.y=H/2+.03+k*.05+Math.sin(t*1.6)*.01*k;pf.rotation.y=Math.sin(t*.9)*.18*k;pf.rotation.x=-.1*k;pf.material.opacity=k});
+
+ // --- greeting ribbon (language dependent)
+ const grMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,opacity:0});
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(.56,.252),grMat);gr.position.set(cx(1040),cy(640),.05);G.add(gr);
+ function setGreeting(){const lines=T[L].greet;grMat.map=textTex(1280,576,(g,w,h)=>{
+   g.fillStyle='rgba(11,26,51,.93)';const r=60;g.beginPath();g.roundRect(20,20,w-40,h-40,r);g.fill();g.strokeStyle='#d9a945';g.lineWidth=5;g.stroke();
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f6ead0';let fs=64;g.font=`italic ${fs}px PFD`;
+   while(Math.max(...lines.map(l=>g.measureText(l).width))>w-140){fs-=2;g.font=`italic ${fs}px PFD`}
+   g.fillText(lines[0],w/2,150);g.fillText(lines[1],w/2,150+fs*1.25);g.font='400 130px GV';g.shadowColor='rgba(255,210,120,.6)';g.shadowBlur=16;g.fillStyle=goldGrad(g,330,500);g.fillText('Juraj Jablonický',w/2,420)});grMat.needsUpdate=true}
+ setGreeting();
+ upd.push(t=>{const k=ease((t-2.2)/1);grMat.opacity=k;gr.position.z=.05+k*.1;gr.position.y=cy(640)+Math.sin(t*1.3+1)*.006;gr.scale.setScalar(.85+.15*k)});
+
+ // --- falling snow
+ const N=700,pos=new Float32Array(N*3),vel=new Float32Array(N);
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ for(let i=0;i<N;i++){pos[i*3]=rnd(-.62,.62);pos[i*3+1]=rnd(-.36,.75);pos[i*3+2]=rnd(0,.55);vel[i]=rnd(.03,.09)}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const flakeTex=textTex(64,64,(g)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+ const snow=new THREE.Points(sg,new THREE.PointsMaterial({size:.012,map:flakeTex,transparent:true,depthWrite:false,opacity:0}));G.add(snow);
+ upd.push((t,dt)=>{snow.material.opacity=ease(t/1.5)*.95;for(let i=0;i<N;i++){pos[i*3+1]-=vel[i]*dt;pos[i*3]+=Math.sin(t+i)*.012*dt;if(pos[i*3+1]<-.36){pos[i*3+1]=.75;pos[i*3]=rnd(-.62,.62)}}sg.attributes.position.needsUpdate=true});
+
+ // --- New-Year fireworks
+ const FW=[],P=160,cols=[0xffd56a,0xff5a5a,0x7fd8ff,0xb6ff8a,0xff9be8];
+ for(let f=0;f<3;f++){const p=new Float32Array(P*3),v=new Float32Array(P*3);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const m=new THREE.Points(geo,new THREE.PointsMaterial({size:.014,map:flakeTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));G.add(m);FW.push({p,v,geo,m,born:-9,next:3.5+f*1.3})}
+ upd.push((t,dt)=>{for(const fw of FW){if(t>fw.next){fw.born=t;fw.next=t+3.6+Math.random()*1.5;const ox=rnd(-.1,.45),oy=rnd(.3,.5),oz=rnd(.2,.35);
+   fw.m.material.color.setHex(cols[Math.floor(Math.random()*cols.length)]);
+   for(let i=0;i<P;i++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u),sp=rnd(.12,.2);fw.p.set([ox,oy,oz],i*3);fw.v.set([s*Math.cos(th)*sp,u*sp,s*Math.sin(th)*sp],i*3)}}
+  const age=t-fw.born;if(age<2.2){fw.m.material.opacity=Math.max(0,1-age/2.2);fw.m.material.size=.014*(1+age*.3);
+   for(let i=0;i<P*3;i+=3){fw.p[i]+=fw.v[i]*dt;fw.p[i+1]+=fw.v[i+1]*dt;fw.p[i+2]+=fw.v[i+2]*dt;fw.v[i+1]-=.09*dt;fw.v[i]*=.985;fw.v[i+1]*=.985;fw.v[i+2]*=.985}
+   fw.geo.attributes.position.needsUpdate=true}else fw.m.material.opacity=0}});
+
+ // lights
+ root.add(new THREE.HemisphereLight(0xdfe9ff,0x223355,1.1));
+ const d=new THREE.DirectionalLight(0xffffff,1.4);d.position.set(.4,.8,1);root.add(d);
+
+ return{restart(){t0=null},setGreeting,
+  update(now,dt){if(t0===null)t0=now;const t=now-t0;upd.forEach(f=>f(t,Math.min(dt,.05)))}};
+}
+
+// ---------- AR mode ----------
+let running=null;
+async function startAR(){
+ $('start').classList.add('hide');$('loading').classList.remove('hide');
+ await fonts();
+ try{
+  const {MindARThree}=await import('mindar-image-three');
+  const mind=new MindARThree({container:$('ar'),imageTargetSrc:'./card.mind',uiLoading:'no',uiScanning:'no',uiError:'no',filterMinCF:.0001,filterBeta:.001,missTolerance:8,warmupTolerance:3});
+  const {renderer,scene,camera}=mind;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const anchor=mind.addAnchor(0);const S=buildScene(anchor.group);
+  anchor.onTargetFound=()=>{$('frame').classList.add('hide');tip(null)};
+  anchor.onTargetLost=()=>{$('frame').classList.remove('hide');tip(T[L].aim)};
+  await mind.start();
+  $('loading').classList.add('hide');$('frame').classList.remove('hide');tip(T[L].aim);$('back').style.display='block';
+  const clock=new THREE.Clock();let last=0;
+  renderer.setAnimationLoop(()=>{const now=clock.getElapsedTime();if(anchor.visible)S.update(now,now-last);last=now;renderer.render(scene,camera)});
+  running={stop(){renderer.setAnimationLoop(null);mind.stop();$('ar').innerHTML=''}};
+ }catch(e){console.error(e);$('loading').classList.add('hide');$('start').classList.remove('hide');$('t-hint').textContent=T[L].err}
+}
+
+// ---------- 3D view (no camera) ----------
+async function start3D(){
+ $('start').classList.add('hide');await fonts();
+ const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;$('view').appendChild(renderer.domElement);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x070f20);
+ const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.01,20);
+ const fit=()=>{const portrait=innerWidth<innerHeight;const a=innerWidth/innerHeight;camera.position.set(0,.05,Math.max(1.3,1.2/(.828*a)));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)};fit();addEventListener('resize',fit);
+ const card=new THREE.Mesh(new THREE.PlaneGeometry(1,H),new THREE.MeshBasicMaterial({map:new THREE.TextureLoader().load('./card.jpg',t=>t.colorSpace=THREE.SRGBColorSpace)}));scene.add(card);
+ const S=buildScene(scene);
+ const ctl=new OrbitControls(camera,renderer.domElement);ctl.target.set(0,.04,.1);ctl.enableDamping=true;ctl.minDistance=.5;ctl.maxDistance=3;ctl.minAzimuthAngle=-1.1;ctl.maxAzimuthAngle=1.1;ctl.minPolarAngle=.5;ctl.maxPolarAngle=2.4;ctl.enablePan=false;
+ $('back').style.display='block';tip(T[L].drag);setTimeout(()=>tip(null),4000);
+ const clock=new THREE.Clock();let last=0;
+ renderer.setAnimationLoop(()=>{const now=clock.getElapsedTime();S.update(now,now-last);last=now;ctl.update();renderer.render(scene,camera)});
+ running={stop(){renderer.setAnimationLoop(null);renderer.dispose();$('view').innerHTML=''}};
+}
+
+$('go-ar').onclick=startAR;$('go-3d').onclick=start3D;
+$('back').onclick=()=>{running&&running.stop();running=null;$('back').style.display='none';$('frame').classList.add('hide');tip(null);$('start').classList.remove('hide');applyLang()};
+// ?mode=3d opens the 3D view directly (used by the e-mail "phone" link)
+if(new URLSearchParams(location.search).get('mode')==='3d')start3D();
+</script>
+</body>
+</html>
