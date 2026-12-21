@@ -70,6 +70,7 @@ body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
 .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 20px MS}
 .sheet .close{margin-top:6px;min-height:44px;width:100%;border-radius:30px;border:1.5px solid #d9a94588;background:transparent;color:#f3dca2;font:500 15px MS}
 .vids{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.vids a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;background:#ffffff0d;color:#f3dca2;text-decoration:none;font:500 14px MS}
+.more{width:100%;min-height:44px;border-radius:14px;border:0;background:#ffffff0d;color:#f3dca2;font:500 14px MS;margin-bottom:10px;cursor:pointer}
 .sheet .msg{font-size:13px;color:#b9c6dc;min-height:1.2em}
 .rot{position:fixed;top:calc(max(18px,4vmin) + 4px);right:calc(max(18px,4vmin) + 4px);z-index:5}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -111,6 +112,7 @@ body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
    <a id="s-ms"><span class="ic" style="background:linear-gradient(135deg,#0099ff,#a033ff,#ff5280)">M</span>Messenger</a>
    <button id="s-cp"><span class="ic" style="background:#d9a945;color:#0b1a33">⧉</span><span id="s-cpl"></span></button>
   </div>
+  <button id="s-more" class="more">⋯ <span id="s-morel"></span></button>
   <p class="vids"><a id="v-p" href="./pf2027-na-vysku.mp4" download>🎬 <span></span> 9:16</a><a id="v-l" href="./pf2027-na-sirku.mp4" download>🎬 <span></span> 16:9</a></p>
   <p class="msg" id="s-msg"></p>
   <button class="close" id="s-x"></button>
@@ -122,11 +124,11 @@ body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
 const URL0='https://juraj145.github.io/pf2027/';
 const ORDER=['sk','en','pl','de','sr'];
 const T={
- sk:{t:'Veselé Vianoce',g:['Spokojné prežitie','vianočných sviatkov','a všetko dobré','v Novom roku 2027'],share:'Zdieľať',ar:'AR',sh:'Poslať pohľadnicu',copy:'Kopírovať',copied:'Odkaz je skopírovaný',close:'Zavrieť',msg:'Veselé Vianoce a všetko dobré v Novom roku 2027! 🎄 Pozrite si pohľadnicu:',noapp:'Ak sa aplikácia neotvorí, skopírujte odkaz a vložte ho do správy.'},
- en:{t:'Merry Christmas',g:['A peaceful Christmas','and all the best','in the New Year 2027'],share:'Share',ar:'AR',sh:'Send the card',copy:'Copy',copied:'Link copied',close:'Close',msg:'Merry Christmas and all the best in the New Year 2027! 🎄 See the card:',noapp:'If the app does not open, copy the link and paste it into a message.'},
- pl:{t:'Wesołych Świąt',g:['Spokojnych Świąt','Bożego Narodzenia','i wszystkiego najlepszego','w Nowym Roku 2027'],share:'Udostępnij',ar:'AR',sh:'Wyślij kartkę',copy:'Kopiuj',copied:'Link skopiowany',close:'Zamknij',msg:'Wesołych Świąt i wszystkiego najlepszego w Nowym Roku 2027! 🎄 Zobacz kartkę:',noapp:'Jeśli aplikacja się nie otworzy, skopiuj link i wklej go do wiadomości.'},
- de:{t:'Frohe Weihnachten',g:['Besinnliche','Weihnachtsfeiertage','und alles Gute','im Neuen Jahr 2027'],share:'Teilen',ar:'AR',sh:'Karte senden',copy:'Kopieren',copied:'Link kopiert',close:'Schließen',msg:'Frohe Weihnachten und alles Gute im Neuen Jahr 2027! 🎄 Zur Karte:',noapp:'Falls sich die App nicht öffnet, kopieren Sie den Link in eine Nachricht.'},
- sr:{t:'Srećan Božić',g:['Mirne božićne praznike','i sve najbolje','u Novoj 2027. godini'],share:'Podeli',ar:'AR',sh:'Pošalji čestitku',copy:'Kopiraj',copied:'Link je kopiran',close:'Zatvori',msg:'Srećan Božić i sve najbolje u Novoj 2027. godini! 🎄 Pogledajte čestitku:',noapp:'Ako se aplikacija ne otvori, kopirajte link i nalepite ga u poruku.'}};
+ sk:{more:'Iné aplikácie',t:'Veselé Vianoce',g:['Spokojné prežitie','vianočných sviatkov','a všetko dobré','v Novom roku 2027'],share:'Zdieľať',ar:'AR',sh:'Poslať pohľadnicu',copy:'Kopírovať',copied:'Odkaz je skopírovaný',close:'Zavrieť',msg:'Veselé Vianoce a všetko dobré v Novom roku 2027! 🎄 Pozrite si pohľadnicu:',noapp:'Ak sa aplikácia neotvorí, skopírujte odkaz a vložte ho do správy.'},
+ en:{more:'Other apps',t:'Merry Christmas',g:['A peaceful Christmas','and all the best','in the New Year 2027'],share:'Share',ar:'AR',sh:'Send the card',copy:'Copy',copied:'Link copied',close:'Close',msg:'Merry Christmas and all the best in the New Year 2027! 🎄 See the card:',noapp:'If the app does not open, copy the link and paste it into a message.'},
+ pl:{more:'Inne aplikacje',t:'Wesołych Świąt',g:['Spokojnych Świąt','Bożego Narodzenia','i wszystkiego najlepszego','w Nowym Roku 2027'],share:'Udostępnij',ar:'AR',sh:'Wyślij kartkę',copy:'Kopiuj',copied:'Link skopiowany',close:'Zamknij',msg:'Wesołych Świąt i wszystkiego najlepszego w Nowym Roku 2027! 🎄 Zobacz kartkę:',noapp:'Jeśli aplikacja się nie otworzy, skopiuj link i wklej go do wiadomości.'},
+ de:{more:'Andere Apps',t:'Frohe Weihnachten',g:['Besinnliche','Weihnachtsfeiertage','und alles Gute','im Neuen Jahr 2027'],share:'Teilen',ar:'AR',sh:'Karte senden',copy:'Kopieren',copied:'Link kopiert',close:'Schließen',msg:'Frohe Weihnachten und alles Gute im Neuen Jahr 2027! 🎄 Zur Karte:',noapp:'Falls sich die App nicht öffnet, kopieren Sie den Link in eine Nachricht.'},
+ sr:{more:'Druge aplikacije',t:'Srećan Božić',g:['Mirne božićne praznike','i sve najbolje','u Novoj 2027. godini'],share:'Podeli',ar:'AR',sh:'Pošalji čestitku',copy:'Kopiraj',copied:'Link je kopiran',close:'Zatvori',msg:'Srećan Božić i sve najbolje u Novoj 2027. godini! 🎄 Pogledajte čestitku:',noapp:'Ako se aplikacija ne otvori, kopirajte link i nalepite ga u poruku.'}};
 const qs=new URLSearchParams(location.search);
 const STATIC=qs.has('static');
 let L=qs.get('lang');if(!T[L]){const n=(navigator.language||'sk').slice(0,2);L=T[n]?n:n==='cs'?'sk':['hr','bs','me'].includes(n)?'sr':'sk'}
@@ -175,7 +177,7 @@ function fit(){
 }
 function setLang(l,instant){L=l;const t=T[l];document.documentElement.lang=l;
  const apply=()=>{$('title').textContent=t.t;$('greet').innerHTML=t.g.join('<br>');$('b-lang').textContent=l.toUpperCase();
-  $('b-share').textContent=t.share;$('b-ar').textContent='✨ '+t.ar;$('sh-t').textContent=t.sh;$('s-cpl').textContent=t.copy;document.querySelectorAll('.vids span').forEach(e=>e.textContent=l==='pl'?'Wideo':'Video');$('s-x').textContent=t.close;fit()};
+  $('b-share').textContent=t.share;$('b-ar').textContent='✨ '+t.ar;$('sh-t').textContent=t.sh;$('s-cpl').textContent=t.copy;$('s-morel').textContent=t.more;document.querySelectorAll('.vids span').forEach(e=>e.textContent=l==='pl'?'Wideo':'Video');$('s-x').textContent=t.close;fit()};
  if(instant){apply();return}
  const els=[$('title'),$('greet')];els.forEach(e=>e.classList.add('fade'));
  setTimeout(()=>{apply();els.forEach(e=>e.classList.remove('fade'))},600)}
@@ -202,9 +204,9 @@ if(STATIC){bar.style.display='none';card.style.bottom='max(18px,4vmin)'}
 $('b-lang').onclick=()=>{auto=false;setLang(ORDER[(ORDER.indexOf(L)+1)%ORDER.length]);showBar()};
 $('b-fs').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||(()=>{})).call(d.documentElement)};
 if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('b-fs').style.display='none';
-$('b-share').onclick=async()=>{const t=T[L];
- if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:t.t,text:t.msg,url:URL0});return}catch(e){if(e.name==='AbortError')return}}
- openSheet()};
+$('b-share').onclick=()=>openSheet();
+$('s-more').onclick=async()=>{const t=T[L];try{await navigator.share({title:t.t,text:t.msg,url:URL0})}catch(e){}};
+if(!navigator.share)$('s-more').style.display='none';
 function openSheet(){const t=T[L],txt=t.msg+' '+URL0;
  $('s-wa').href='https://wa.me/?text='+encodeURIComponent(txt);
  $('s-vb').href='viber://forward?text='+encodeURIComponent(txt);
