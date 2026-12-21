@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff3c8;outline-offset:2p
 #share.on{display:flex}
 .sheet{background:#0f2447;border:1px solid #d9a94566;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));width:min(520px,100%);text-align:center}
 .sheet h2{font:400 34px GV;color:#f7e3b0;margin-bottom:14px}
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .apps a,.apps button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:#ffffff0d;color:#f6ead0;text-decoration:none;font:500 13px MS;border:0;cursor:pointer}
 .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 20px MS}
 .more{width:100%;min-height:44px;border-radius:14px;border:0;background:#ffffff0d;color:#f3dca2;font:500 14px MS;margin-bottom:10px;cursor:pointer}
@@ -70,11 +70,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff3c8;outline-offset:2p
   <div class="apps">
    <a id="s-wa" target="_blank" rel="noopener"><span class="ic" style="background:#25d366">W</span>WhatsApp</a>
    <a id="s-vb"><span class="ic" style="background:#7360f2">V</span>Viber</a>
+   <a id="s-tg" target="_blank" rel="noopener"><span class="ic" style="background:#2aabee">T</span>Telegram</a>
    <a id="s-ms"><span class="ic" style="background:linear-gradient(135deg,#0099ff,#a033ff,#ff5280)">M</span>Messenger</a>
    <button id="s-cp"><span class="ic" style="background:#d9a945;color:#0b1a33">⧉</span><span id="s-cpl"></span></button>
   </div>
   <button id="s-more" class="more">⋯ <span id="s-morel"></span></button>
-  <p class="vids"><a id="v-p" href="./pf2027-na-vysku.mp4" download>🎬 <span></span> 9:16</a><a id="v-l" href="./pf2027-na-sirku.mp4" download>🎬 <span></span> 16:9</a></p>
+  <p class="vids"><a href="./stiahnut.html">⬇ <span></span> · GIF · JPG</a></p>
   <p class="msg" id="s-msg"></p>
   <button class="close" id="s-x"></button>
  </div>
@@ -280,7 +281,7 @@ $('b-fs').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen(
 if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('b-fs').style.display='none';
 $('b-share').onclick=()=>{const t=S2[curLang],txt=t.msg+' '+URL0;
  $('s-wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('s-vb').href='viber://forward?text='+encodeURIComponent(txt);
- $('s-ms').href='fb-messenger://share/?link='+encodeURIComponent(URL0);$('s-msg').textContent=matchMedia('(pointer:coarse)').matches?'':t.noapp;
+ $('s-ms').href='fb-messenger://share/?link='+encodeURIComponent(URL0);$('s-tg').href='https://t.me/share/url?url='+encodeURIComponent(URL0)+'&text='+encodeURIComponent(t.msg);$('s-msg').textContent=matchMedia('(pointer:coarse)').matches?'':t.noapp;
  $('share').classList.add('on');showBar()};
 $('s-more').onclick=async()=>{const t=S2[curLang];try{await navigator.share({title:T[curLang].title,text:t.msg,url:URL0})}catch(e){}};
 if(!navigator.share)$('s-more').style.display='none';
