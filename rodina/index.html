@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veselé Vianoce · rodina Jablonická</title>
+<meta name="description" content="Spokojné prežitie vianočných sviatkov a všetko dobré v Novom roku 2027 Vám želá rodina Jablonická">
+<meta name="theme-color" content="#0b1a33">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juraj145.github.io/pf2027/rodina/">
+<meta property="og:title" content="Veselé Vianoce 🎄 rodina Jablonická">
+<meta property="og:description" content="Spokojné prežitie vianočných sviatkov a všetko dobré v Novom roku 2027 Vám želá rodina Jablonická. Otvorte 3D pohľadnicu.">
+<meta property="og:image" content="https://juraj145.github.io/pf2027/rodina/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vianočná pohľadnica so stromčekom a prianím">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://juraj145.github.io/pf2027/rodina/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:GV;src:url(https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/files/great-vibes-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:GV;src:url(https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/files/great-vibes-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:PFD;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:PFD;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:PFD;font-style:italic;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:MS;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/files/montserrat-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:MS;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/files/montserrat-latin-500-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#050b18;color:#f6ead0;font-family:MS,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:none}
+#view{position:fixed;inset:0}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0b1a33 60%,#050b18);z-index:8;transition:opacity .6s;font:400 48px GV;color:#f7e3b0}
+#loading.hide{opacity:0;pointer-events:none}
+#tip{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:90vw;top:calc(14px + env(safe-area-inset-top));z-index:5;background:#0b1a33cc;border:1px solid #d9a94566;color:#f3dca2;padding:8px 16px;border-radius:30px;font:500 13px MS;transition:opacity .6s}
+#tip.hide{opacity:0}
+#bar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;
+ background:#0b1a33d9;border:1px solid #d9a94566;border-radius:40px;padding:6px;backdrop-filter:blur(8px);transition:opacity .5s,transform .5s;z-index:5}
+#bar.hide{opacity:0;transform:translateY(20px);pointer-events:none}
+#bar button{min-height:44px;min-width:44px;justify-content:center;border:0;border-radius:30px;padding:0 13px;font:500 14px MS;background:transparent;color:#f3dca2;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#bar .gold{background:linear-gradient(#f5d98a,#d9a945);color:#0b1a33}
+button:focus-visible,a:focus-visible{outline:2px solid #fff3c8;outline-offset:2px}
+#share{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:10}
+#share.on{display:flex}
+.sheet{background:#0f2447;border:1px solid #d9a94566;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));width:min(520px,100%);text-align:center}
+.sheet h2{font:400 34px GV;color:#f7e3b0;margin-bottom:14px}
+.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.apps a,.apps button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:#ffffff0d;color:#f6ead0;text-decoration:none;font:500 13px MS;border:0;cursor:pointer}
+.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 20px MS}
+.more{width:100%;min-height:44px;border-radius:14px;border:0;background:#ffffff0d;color:#f3dca2;font:500 14px MS;margin-bottom:10px;cursor:pointer}
+.vids{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.vids a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;background:#ffffff0d;color:#f3dca2;text-decoration:none;font:500 14px MS}
+.sheet .msg{font-size:13px;color:#b9c6dc;min-height:1.2em}
+.sheet .close{margin-top:6px;min-height:44px;width:100%;border-radius:30px;border:1.5px solid #d9a94588;background:transparent;color:#f3dca2;font:500 15px MS}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="loading">Veselé Vianoce</div>
+<div id="tip" class="hide"></div>
+<nav id="bar" aria-label="Ovládanie">
+ <button id="b-lang" aria-label="Jazyk">SK</button>
+ <button id="b-share" class="gold"></button>
+ <button id="b-fs" aria-label="Celá obrazovka">⛶</button>
+</nav>
+<div id="share" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+ <div class="sheet">
+  <h2 id="sh-t"></h2>
+  <div class="apps">
+   <a id="s-wa" target="_blank" rel="noopener"><span class="ic" style="background:#25d366">W</span>WhatsApp</a>
+   <a id="s-vb"><span class="ic" style="background:#7360f2">V</span>Viber</a>
+   <a id="s-tg" target="_blank" rel="noopener"><span class="ic" style="background:#2aabee">T</span>Telegram</a>
+   <a id="s-ms"><span class="ic" style="background:linear-gradient(135deg,#0099ff,#a033ff,#ff5280)">M</span>Messenger</a>
+   <button id="s-cp"><span class="ic" style="background:#d9a945;color:#0b1a33">⧉</span><span id="s-cpl"></span></button>
+  </div>
+  <button id="s-more" class="more">⋯ <span id="s-morel"></span></button>
+  <p class="vids"><a href="./stiahnut.html">⬇ <span></span> · GIF · JPG</a></p>
+  <p class="msg" id="s-msg"></p>
+  <button class="close" id="s-x"></button>
+ </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const URL0='https://juraj145.github.io/pf2027/rodina/';
+const ORDER=['sk','en','pl','de','sr'];
+const T={
+ sk:{title:'Veselé Vianoce',ar:'Spustiť AR kameru',v3d:'Zobraziť v 3D bez kamery',
+  hint:'Otvorte e-mail s pohľadnicou na počítači a namierte naň kameru mobilu. Pohľadnica ožije.',
+  load:'Spúšťam kameru…',aim:'Namierte kameru na pohľadnicu',back:'← Späť',drag:'Potiahnutím otočíte scénu',
+  greet:['Spokojné prežitie', 'vianočných sviatkov', 'a všetko dobré', 'v Novom roku 2027', 'Vám želá'],
+  err:'Kameru sa nepodarilo spustiť. Povoľte prístup ku kamere, alebo zvoľte 3D zobrazenie.'},
+ en:{title:'Merry Christmas',ar:'Start AR camera',v3d:'View in 3D (no camera)',
+  hint:'Open the e-mail with the card on a computer and point your phone camera at it. The card comes to life.',
+  load:'Starting camera…',aim:'Point the camera at the card',back:'← Back',drag:'Drag to rotate the scene',
+  greet:['A peaceful Christmas', 'and all the best', 'in the New Year 2027', 'wishes you'],
+  err:'The camera could not be started. Allow camera access, or choose the 3D view.'},
+ pl:{title:'Wesołych Świąt',ar:'Uruchom kamerę AR',v3d:'Zobacz w 3D bez kamery',
+  hint:'Otwórz e-mail z kartką na komputerze i skieruj na nią aparat telefonu. Kartka ożyje.',
+  load:'Uruchamiam kamerę…',aim:'Skieruj aparat na kartkę',back:'← Wstecz',drag:'Przeciągnij, aby obrócić scenę',
+  greet:['Spokojnych Świąt', 'Bożego Narodzenia', 'i wszystkiego najlepszego', 'w Nowym Roku 2027', 'życzy'],
+  err:'Nie udało się uruchomić kamery. Zezwól na dostęp do aparatu lub wybierz widok 3D.'},
+ de:{title:'Frohe Weihnachten',ar:'AR-Kamera starten',v3d:'In 3D ansehen (ohne Kamera)',
+  hint:'Öffnen Sie die E-Mail mit der Karte am Computer und richten Sie die Handykamera darauf. Die Karte erwacht zum Leben.',
+  load:'Kamera wird gestartet…',aim:'Richten Sie die Kamera auf die Karte',back:'← Zurück',drag:'Ziehen, um die Szene zu drehen',
+  greet:['Besinnliche', 'Weihnachtsfeiertage', 'und alles Gute', 'im Neuen Jahr 2027', 'wünscht Ihnen'],
+  err:'Die Kamera konnte nicht gestartet werden. Erlauben Sie den Kamerazugriff oder wählen Sie die 3D-Ansicht.'},
+ sr:{title:'Srećan Božić',ar:'Pokreni AR kameru',v3d:'Prikaži u 3D bez kamere',
+  hint:'Otvorite e-poruku sa čestitkom na računaru i usmerite kameru telefona na nju. Čestitka će oživeti.',
+  load:'Pokrećem kameru…',aim:'Usmerite kameru na čestitku',back:'← Nazad',drag:'Prevucite da rotirate scenu',
+  greet:['Mirne božićne praznike', 'i sve najbolje', 'u Novoj 2027. godini', 'želi Vam'],
+  err:'Kamera nije mogla da se pokrene. Dozvolite pristup kameri ili izaberite 3D prikaz.'}};
+
+const S2={sk:{share:'Zdieľať',sh:'Poslať pohľadnicu',copy:'Kopírovať',copied:'Odkaz je skopírovaný',close:'Zavrieť',more:'Iné aplikácie',msg:'Veselé Vianoce a všetko dobré v Novom roku 2027! 🎄 Pozrite si pohľadnicu:',noapp:'Ak sa aplikácia neotvorí, skopírujte odkaz a vložte ho do správy.'},
+ en:{share:'Share',sh:'Send the card',copy:'Copy',copied:'Link copied',close:'Close',more:'Other apps',msg:'Merry Christmas and all the best in the New Year 2027! 🎄 See the card:',noapp:'If the app does not open, copy the link and paste it into a message.'},
+ pl:{share:'Udostępnij',sh:'Wyślij kartkę',copy:'Kopiuj',copied:'Link skopiowany',close:'Zamknij',more:'Inne aplikacje',msg:'Wesołych Świąt i wszystkiego najlepszego w Nowym Roku 2027! 🎄 Zobacz kartkę:',noapp:'Jeśli aplikacja się nie otworzy, skopiuj link i wklej go do wiadomości.'},
+ de:{share:'Teilen',sh:'Karte senden',copy:'Kopieren',copied:'Link kopiert',close:'Schließen',more:'Andere Apps',msg:'Frohe Weihnachten und alles Gute im Neuen Jahr 2027! 🎄 Zur Karte:',noapp:'Falls sich die App nicht öffnet, kopieren Sie den Link in eine Nachricht.'},
+ sr:{share:'Podeli',sh:'Pošalji čestitku',copy:'Kopiraj',copied:'Link je kopiran',close:'Zatvori',more:'Druge aplikacije',msg:'Srećan Božić i sve najbolje u Novoj 2027. godini! 🎄 Pogledajte čestitku:',noapp:'Ako se aplikacija ne otvori, kopirajte link i nalepite ga u poruku.'}};
+const qs=new URLSearchParams(location.search);
+let L=qs.get('lang');if(!T[L]){const n=(navigator.language||'sk').slice(0,2);L=T[n]?n:n==='cs'?'sk':['hr','bs','me'].includes(n)?'sr':'sk'}
+const $=id=>document.getElementById(id);
+const tip=(txt)=>{const e=$('tip');if(txt){e.textContent=txt;e.classList.remove('hide')}else e.classList.add('hide')};
+// ---------- helpers ----------
+const H=1000/1500;                     // card height when width = 1
+const cx=x=>x/1500-.5, cy=y=>(.5-y/1000)*H;
+async function fonts(){try{await Promise.all(['400 60px GV','700 60px PFD','italic 30px PFD','500 20px MS','400 60px GV'].map(f=>document.fonts.load(f,'ŚżčýąěÁ')))}catch(e){}}
+function textTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+function goldGrad(g,y0,y1){const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'#fff3cf');gr.addColorStop(.55,'#e2b24f');gr.addColorStop(1,'#a8721d');return gr}
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const elastic=t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*2.094)+1;
+
+// ---------- the animated scene (shared by AR and 3D view) ----------
+function buildScene(root,onLang,lay){const PP=lay.P,ts=lay.ts,CH=lay.H;
+ const G=new THREE.Group();root.add(G);
+ const upd=[];let t0=null;
+
+ // --- Christmas tree (layered, drooping branches, garland, glowing lights)
+ const tsT=ts*(lay.land?1:.92),baseVY=lay.land?860:845;
+ const tree=new THREE.Group();tree.position.set(...PP(330,baseVY),.1);G.add(tree);
+ const spinG=new THREE.Group();tree.add(spinG);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.014,.02,.07,12),new THREE.MeshStandardMaterial({color:0x5a3b22,roughness:.95}));trunk.position.y=.035;tree.add(trunk);
+ const prof=y=>Math.max(.004,.2*(1-(y-.05)/.43));           // outer radius of the tree at height y
+ const cDark=new THREE.Color(0x052a16),cMid=new THREE.Color(0x0f4f29),cTip=new THREE.Color(0x3a9152);
+ const tierMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,metalness:0,side:THREE.DoubleSide});
+ const TI=[[.115,.15,.205],[.19,.14,.172],[.258,.13,.14],[.32,.12,.108],[.375,.105,.077],[.422,.09,.048],[.458,.065,.024]];
+ TI.forEach(([yc,h,r],ti)=>{const geo=new THREE.ConeGeometry(r,h,64,6,true);const p=geo.attributes.position,col=[];
+  for(let k=0;k<p.count;k++){const x=p.getX(k),y=p.getY(k),z=p.getZ(k);const th=Math.atan2(z,x);const v=(h/2-y)/h; // 0 top .. 1 bottom
+   const wave=Math.pow(Math.max(0,Math.cos(th*11+ti*1.3)),2);                         // branch tips
+   const rr=1+v*v*(.10*wave-.03)+ (Math.sin(th*37+ti)*.012)*v;
+   p.setX(k,x*rr);p.setZ(k,z*rr);p.setY(k,y-v*v*(.022*(1-wave))*(r/.2)-v*.004);
+   const c=cDark.clone().lerp(cMid,Math.min(1,v*1.3)).lerp(cTip,Math.max(0,v-.55)*1.6*wave+.08*Math.random());col.push(c.r,c.g,c.b)}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,tierMat);m.position.y=yc;spinG.add(m);
+});
+ // gold garland (tinsel) spiralling down
+ const gPts=[];for(let k=0;k<=260;k++){const u=k/260,y=.43-u*.36,a=u*Math.PI*2*4.2;const r=prof(y)*.93+.006;gPts.push(new THREE.Vector3(Math.cos(a)*r,y-.012*Math.abs(Math.sin(a*2)),Math.sin(a)*r))}
+ const garland=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gPts),520,.0026,6,false),new THREE.MeshStandardMaterial({color:0xf2c75c,metalness:.9,roughness:.25,emissive:0x6b4a10,emissiveIntensity:.5}));spinG.add(garland);
+ // star
+ const shape=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?.014:.036,a=i/10*Math.PI*2+Math.PI/2;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y)}
+ const star=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.008,bevelEnabled:true,bevelSize:.004,bevelThickness:.005,bevelSegments:3}),
+  new THREE.MeshStandardMaterial({color:0xffd56a,emissive:0xffb020,emissiveIntensity:1,metalness:.7,roughness:.2}));
+ star.geometry.center();star.position.y=.51;tree.add(star);
+ const starLight=new THREE.PointLight(0xffd27a,1.4,.9,1.5);starLight.position.y=.5;tree.add(starLight);
+ const glowTex=textTex(128,128,(g)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,236,170,1)');r.addColorStop(.25,'rgba(255,220,130,.55)');r.addColorStop(1,'rgba(255,220,130,0)');g.fillStyle=r;g.fillRect(0,0,128,128)});
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+ halo.scale.set(.2,.2,1);halo.position.y=.51;tree.add(halo);
+ // shiny baubles
+ const ornCols=[0xc0182b,0xe6b54a,0x1d7fd1,0xc0182b,0xd8d8e0,0x8e1f8e];const orns=[];
+ for(let i=0;i<42;i++){const f=(i+.5)/42,y=.075+f*.34,a=i*2.399;const r=prof(y)*.95;
+  const col=ornCols[i%ornCols.length],big=i%4===0;
+  const mat=new THREE.MeshPhysicalMaterial({color:col,metalness:.55,roughness:.12,clearcoat:1,clearcoatRoughness:.08,emissive:col,emissiveIntensity:.12});
+  const m=new THREE.Mesh(new THREE.SphereGeometry(big?.0125:.0085,18,14),mat);
+  m.position.set(Math.cos(a)*r,y-.006,Math.sin(a)*r);spinG.add(m);orns.push(m);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.0025,.004,8),new THREE.MeshStandardMaterial({color:0xd9b45a,metalness:.9,roughness:.3}));cap.position.set(m.position.x,m.position.y+(big?.013:.009),m.position.z);spinG.add(cap)}
+ // fairy lights with glow
+ const bulbs=new THREE.Group();spinG.add(bulbs);const bulbMats=[],glows=[];const bc=[0xfff2b0,0xffd27a,0xfff2b0,0xff9a7a,0xbfe3ff];
+ for(let i=0;i<90;i++){const f=i/90,y=.07+f*.38,a=f*Math.PI*2*5.5+1;const r=prof(y)*.97+.004;
+  const mat=new THREE.MeshBasicMaterial({color:bc[i%5]});bulbMats.push(mat);const b=new THREE.Mesh(new THREE.SphereGeometry(.0038,8,6),mat);b.position.set(Math.cos(a)*r,y,Math.sin(a)*r);bulbs.add(b);
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:bc[i%5],blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.6}));gl.scale.set(.026,.026,1);gl.position.copy(b.position);bulbs.add(gl);glows.push(gl)}
+ tree.scale.setScalar(.0001);
+ upd.push(t=>{const k=elastic((t-.2)/1.6);tree.scale.setScalar(Math.max(k*tsT,.0001));spinG.rotation.y=t*.3;star.rotation.y=Math.sin(t*1.3)*.5;
+  halo.material.opacity=.75+Math.sin(t*3)*.25;halo.scale.setScalar(.19+Math.sin(t*2.2)*.02);
+  bulbMats.forEach((m,i)=>{const s=.35+.65*Math.max(0,Math.sin(t*3.2+i*1.7));glows[i].material.opacity=.15+.65*s;glows[i].scale.setScalar(.018+.014*s)});
+  orns.forEach((o,i)=>o.material.emissiveIntensity=.08+.2*Math.max(0,Math.sin(t*2+i)))});
+
+ // --- gifts
+ const gifts=[[185,0xb71c1c,.07],[470,0x1565c0,.06],[545,0x2e7d32,.045]];
+ gifts.forEach(([vx,col,s0],i)=>{const s=s0*tsT,[tx0,ty0]=PP(330,baseVY),gx=tx0+[-1,1,1.9][i]*(lay.land?.085:.075)*tsT/ts*ts,gy=ty0;const g=new THREE.Group();g.position.set(gx,gy,.1+[.17,.15,.06][i]*tsT);G.add(g);
+  const box=new THREE.Mesh(new THREE.BoxGeometry(s,s*.8,s),new THREE.MeshStandardMaterial({color:col,roughness:.5}));box.position.y=s*.4;g.add(box);
+  const gold=new THREE.MeshStandardMaterial({color:0xe0b04e,metalness:.8,roughness:.25});
+  const r1=new THREE.Mesh(new THREE.BoxGeometry(s*1.02,s*.82,s*.18),gold);r1.position.y=s*.4;g.add(r1);
+  const r2=new THREE.Mesh(new THREE.BoxGeometry(s*.18,s*.82,s*1.02),gold);r2.position.y=s*.4;g.add(r2);
+  const bow=new THREE.Mesh(new THREE.TorusKnotGeometry(s*.12,s*.04,40,6,2,3),gold);bow.position.y=s*.86;g.add(bow);
+  g.scale.setScalar(.0001);
+  upd.push(t=>{const k=elastic((t-1-i*.25)/1.2);g.scale.setScalar(Math.max(k,.0001));g.position.y=gy+Math.abs(Math.sin(t*2.2+i))*.012*k;g.rotation.y=Math.sin(t*.8+i)*.4})});
+
+ // --- "PF 2027" floating sign
+ const pfTex=textTex(1024,300,(g,w,h)=>{g.font='700 220px PFD';g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(255,200,90,.6)';g.shadowBlur=30;g.fillStyle=goldGrad(g,40,260);g.fillText('2027',w/2,h/2+10)});
+ const pf=new THREE.Mesh(new THREE.PlaneGeometry(.56,.164),new THREE.MeshBasicMaterial({map:pfTex,transparent:true,depthWrite:false}));
+ pf.position.set(cx(1040),H/2+.07,.02);pf.visible=lay.land;G.add(pf);
+ upd.push(t=>{const k=ease((t-.6)/1.2);pf.position.z=.02+k*.12;pf.position.y=H/2+.03+k*.05+Math.sin(t*1.6)*.01*k;pf.rotation.y=Math.sin(t*.9)*.18*k;pf.rotation.x=-.1*k;pf.material.opacity=k});
+
+ // --- greeting ribbon (language dependent)
+ const grMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,opacity:0});
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(.58,.37),grMat);gr.position.set(cx(1030),cy(510),.05);gr.visible=false;G.add(gr);
+ function setGreeting(lg){const lines=T[lg].greet;grMat.map=textTex(1280,816,(g,w,h)=>{
+   g.fillStyle='rgba(11,26,51,.97)';g.beginPath();g.roundRect(16,16,w-32,h-32,60);g.fill();g.strokeStyle='#d9a945';g.lineWidth=5;g.stroke();
+   g.textAlign='center';g.textBaseline='middle';let fs=120;g.font=`400 ${fs}px GV`;
+   while(Math.max(...lines.map(l=>g.measureText(l).width))>w-130||lines.length*fs*1.08>560){fs-=2;g.font=`400 ${fs}px GV`}
+   const lh=fs*1.08,top=320-(lines.length-1)*lh/2;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=8;
+   g.wordSpacing=Math.round(fs*.2)+'px';lines.forEach((ln,i)=>{g.fillStyle=goldGrad(g,top+i*lh-fs/2,top+i*lh+fs/2);g.fillText(ln,w/2,top+i*lh)});g.wordSpacing='12px';
+   g.font='400 130px GV';g.shadowColor='rgba(255,210,120,.6)';g.shadowBlur=16;g.fillStyle=goldGrad(g,630,760);g.fillText('rodina Jablonická',w/2,715)});grMat.needsUpdate=true}
+ let curLang=null;const startIdx=()=>ORDER.indexOf(L);
+ upd.push(t=>{const k=ease((t-2.2)/1);const P=3.5,tt=Math.max(0,t-2.2),idx=(startIdx()+Math.floor(tt/P))%ORDER.length,ph=tt%P;
+  if(ORDER[idx]!==curLang){curLang=ORDER[idx];setGreeting(curLang);onLang&&onLang(curLang)}
+  const f=t<3.2?1:Math.min(1,ph/.3,(P-ph)/.3);grMat.opacity=k*f;gr.position.z=.05+k*.1;gr.position.y=cy(510)+Math.sin(t*1.3+1)*.006;gr.scale.setScalar(.85+.15*k)});
+
+ // --- falling snow
+ const N=((q=>q.has('film')&&!q.has('fullsnow'))(new URLSearchParams(location.search))?160:700),pos=new Float32Array(N*3),vel=new Float32Array(N);
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ for(let i=0;i<N;i++){pos[i*3]=rnd(-.62,.62);pos[i*3+1]=rnd(-CH/2,CH/2+.1);pos[i*3+2]=rnd(0,.55);vel[i]=rnd(.03,.09)}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const flakeTex=textTex(64,64,(g)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+ const snow=new THREE.Points(sg,new THREE.PointsMaterial({size:.012,map:flakeTex,transparent:true,depthWrite:false,opacity:0}));G.add(snow);
+ upd.push((t,dt)=>{snow.material.opacity=ease(t/1.5)*.95;for(let i=0;i<N;i++){pos[i*3+1]-=vel[i]*dt;pos[i*3]+=Math.sin(t+i)*.012*dt;if(pos[i*3+1]<-CH/2){pos[i*3+1]=CH/2+.1;pos[i*3]=rnd(-.62,.62)}}sg.attributes.position.needsUpdate=true});
+
+ // --- New-Year fireworks
+ const FW=[],P=160,cols=[0xffd56a,0xff5a5a,0x7fd8ff,0xb6ff8a,0xff9be8];
+ for(let f=0;f<3;f++){const p=new Float32Array(P*3),v=new Float32Array(P*3);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const m=new THREE.Points(geo,new THREE.PointsMaterial({size:.014,map:flakeTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));G.add(m);FW.push({p,v,geo,m,born:-9,next:3.5+f*1.3})}
+ upd.push((t,dt)=>{for(const fw of FW){if(t>fw.next){fw.born=t;fw.next=t+3.6+Math.random()*1.5;const ox=lay.land?rnd(-.1,.45):rnd(-.38,.38)*(Math.random()<.5?1:1),oy=lay.land?rnd(.3,.5):PP(330,150)[1]+rnd(-.05,.15),oz=rnd(.2,.35);
+   fw.m.material.color.setHex(cols[Math.floor(Math.random()*cols.length)]);
+   for(let i=0;i<P;i++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u),sp=rnd(.12,.2);fw.p.set([ox,oy,oz],i*3);fw.v.set([s*Math.cos(th)*sp,u*sp,s*Math.sin(th)*sp],i*3)}}
+  const age=t-fw.born;if(age<2.2){fw.m.material.opacity=Math.max(0,1-age/2.2);fw.m.material.size=.014*(1+age*.3);
+   for(let i=0;i<P*3;i+=3){fw.p[i]+=fw.v[i]*dt;fw.p[i+1]+=fw.v[i+1]*dt;fw.p[i+2]+=fw.v[i+2]*dt;fw.v[i+1]-=.09*dt;fw.v[i]*=.985;fw.v[i+1]*=.985;fw.v[i+2]*=.985}
+   fw.geo.attributes.position.needsUpdate=true}else fw.m.material.opacity=0}});
+
+ // lights
+ root.add(new THREE.HemisphereLight(0xdfe9ff,0x223355,1.1));
+ const d=new THREE.DirectionalLight(0xffffff,1.4);d.position.set(.4,.8,1);root.add(d);
+
+ return{restart(){t0=null;curLang=null},
+  update(now,dt){if(t0===null)t0=now;const t=now-t0;upd.forEach(f=>f(t,Math.min(dt,.05)))}};
+}
+
+// ---------- layouts: landscape card / portrait card ----------
+const PT={"left": 224.043, "top": 246.966, "s": 1.053};
+const HP=1920/1080;
+const LAY={land:{land:true,H:H,P:(x,y)=>[cx(x),cy(y)],ts:1,tex:'card-'},
+ port:{land:false,H:HP,P:(x,y)=>[(PT.left+(x-30)*PT.s)/1080-.5,(.5-(PT.top+(y-30)*PT.s)/1920)*HP],ts:1500*PT.s/1080,tex:'cardp-'}};
+// ---------- the 3D card ----------
+const FILM=qs.has('film');const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:FILM});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;$('view').appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x070f20);
+const camera=new THREE.PerspectiveCamera(40,1,.01,30);
+const ctl=new OrbitControls(camera,renderer.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minAzimuthAngle=-1.1;ctl.maxAzimuthAngle=1.1;ctl.minPolarAngle=.6;ctl.maxPolarAngle=2.5;
+const tl=new THREE.TextureLoader(),texCache={};
+const tex=n=>texCache[n]||(texCache[n]=tl.load('./'+n+'.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8}));
+let cur=null,mode=null,curLang=L;
+function build(){L=curLang;const m=innerWidth>=innerHeight?'land':'port';if(m===mode)return;mode=m;const lay=LAY[m];
+ if(cur){scene.remove(cur.root);cur.root.traverse(o=>{o.geometry&&o.geometry.dispose()})}
+ const root=new THREE.Group();scene.add(root);
+ const card=new THREE.Mesh(new THREE.PlaneGeometry(1,lay.H),new THREE.MeshBasicMaterial({map:tex(lay.tex+curLang)}));root.add(card);
+ const S=buildScene(root,l=>{curLang=l;card.material.map=tex(lay.tex+l);card.material.needsUpdate=true;$('b-lang').textContent=l.toUpperCase();setUi(l)},lay);
+ cur={root,S,lay};fitCam(true)}
+function fitCam(reset){const a=innerWidth/innerHeight,lay=cur.lay,t=Math.tan(THREE.MathUtils.degToRad(20));
+ const extraTop=(lay.land?.13:.02)+(FILM?.07:0);const h=lay.H+extraTop+(FILM?.1:.05),w=1.06;
+ const d=Math.max(h/(2*t),w/(2*t*a))+.06;
+ renderer.setSize(innerWidth,innerHeight);camera.aspect=a;camera.updateProjectionMatrix();
+ ctl.minDistance=d*.45;ctl.maxDistance=d*1.8;
+ if(reset){ctl.target.set(0,extraTop/2-.02,.08);camera.position.set(0,extraTop/2-.02,d)}}
+addEventListener('resize',()=>{const before=mode;build();if(before===mode)fitCam(false)});
+// ---------- UI ----------
+function setUi(l){const t=S2[l];document.documentElement.lang=l;$('b-share').textContent=t.share;$('sh-t').textContent=t.sh;$('s-cpl').textContent=t.copy;$('s-x').textContent=t.close;$('s-morel').textContent=t.more;document.querySelectorAll('.vids span').forEach(e=>e.textContent=l==='pl'?'Wideo':'Video')}
+const bar=$('bar');let hideT;
+function showBar(){bar.classList.remove('hide');clearTimeout(hideT);hideT=setTimeout(()=>{if(!$('share').classList.contains('on'))bar.classList.add('hide')},5000)}
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,showBar));
+$('b-lang').onclick=()=>{L=ORDER[(ORDER.indexOf(curLang)+1)%ORDER.length];mode=null;curLang=L;build()};
+$('b-fs').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||(()=>{})).call(d.documentElement)};
+if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('b-fs').style.display='none';
+$('b-share').onclick=()=>{const t=S2[curLang],txt=t.msg+' '+URL0;
+ $('s-wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('s-vb').href='viber://forward?text='+encodeURIComponent(txt);
+ $('s-ms').href='fb-messenger://share/?link='+encodeURIComponent(URL0);$('s-tg').href='https://t.me/share/url?url='+encodeURIComponent(URL0)+'&text='+encodeURIComponent(t.msg);$('s-msg').textContent=matchMedia('(pointer:coarse)').matches?'':t.noapp;
+ $('share').classList.add('on');showBar()};
+$('s-more').onclick=async()=>{const t=S2[curLang];try{await navigator.share({title:T[curLang].title,text:t.msg,url:URL0})}catch(e){}};
+if(!navigator.share)$('s-more').style.display='none';
+$('s-x').onclick=()=>$('share').classList.remove('on');
+$('share').onclick=e=>{if(e.target.id==='share')$('share').classList.remove('on')};
+$('s-cp').onclick=async()=>{try{await navigator.clipboard.writeText(S2[curLang].msg+' '+URL0);$('s-msg').textContent=S2[curLang].copied}catch(e){$('s-msg').textContent=URL0}};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('share').classList.remove('on')});
+// ---------- start ----------
+await fonts();
+setUi(L);$('b-lang').textContent=L.toUpperCase();build();
+$('loading').classList.add('hide');showBar();tip(T[L].drag);setTimeout(()=>tip(null),4000);
+if(FILM){$('bar').style.display='none';$('tip').style.display='none';Math.random=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+ window.renderAt=(t,dt)=>{cur.S.update(t,dt);ctl.update();renderer.render(scene,camera);return renderer.domElement.toDataURL('image/png')};window.READY=1}
+else{
+const clock=new THREE.Clock();let last=0;
+renderer.setAnimationLoop(()=>{const now=clock.getElapsedTime();cur.S.update(now,now-last);last=now;ctl.update();renderer.render(scene,camera)});
+window.READY=1;}
+</script>
+</body>
+</html>
