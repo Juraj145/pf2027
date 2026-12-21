@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Veselé Vianoce · Juraj Jablonický</title>
-<meta name="description" content="Spokojné prežitie vianočných sviatkov a všetko dobré v Novom roku 2027 – Juraj Jablonický">
+<meta name="description" content="Spokojné prežitie vianočných sviatkov a všetko dobré v Novom roku 2027 Vám želá Juraj Jablonický">
 <meta name="theme-color" content="#0b1a33">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://juraj145.github.io/pf2027/">
 <meta property="og:title" content="Veselé Vianoce 🎄 Juraj Jablonický">
-<meta property="og:description" content="Spokojné prežitie vianočných sviatkov a všetko dobré v Novom roku 2027. Otvorte pohľadnicu – aj v rozšírenej realite.">
+<meta property="og:description" content="Spokojné prežitie vianočných sviatkov a všetko dobré v Novom roku 2027 Vám želá Juraj Jablonický. Otvorte pohľadnicu – aj v rozšírenej realite.">
 <meta property="og:image" content="https://juraj145.github.io/pf2027/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -40,10 +40,9 @@ body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
 #treeBox{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
 #tree{height:100%;width:100%;max-height:100%}
 #txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;min-width:0;transition:opacity .6s}
-#title{font:400 2.05em/1.15 GV;color:#f7e3b0;text-shadow:0 0 .25em rgba(247,200,110,.35);white-space:nowrap;margin-bottom:.35em}
-#greet{font:700 1em/1.2 PFD;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(180deg,#fff1c9,#e2b24f 55%,#b07a22);
- -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .04em .06em rgba(0,0,0,.5))}
-#sig{font:400 1.5em/1.3 GV;color:#f3dca2;margin-top:.45em;white-space:nowrap}
+#title{font:400 2.05em/1.15 GV;word-spacing:.15em;color:#f7e3b0;text-shadow:0 0 .25em rgba(247,200,110,.35);white-space:nowrap;margin-bottom:.35em}
+#greet{font:400 1.3em/1.12 GV;word-spacing:.2em;white-space:nowrap;color:#f3dca2;text-shadow:0 0 .2em rgba(247,200,110,.25)}
+#sig{font:400 1.5em/1.3 GV;word-spacing:.12em;color:#f3dca2;margin-top:.15em;white-space:nowrap}
 @media (orientation:portrait){
  #card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch}
  #txt{display:contents}
@@ -90,7 +89,7 @@ body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
  <div id="txt">
   <h1 id="title">Veselé Vianoce</h1>
   <div id="bottom">
-   <p id="greet">Spokojné prežitie<br>vianočných sviatkov<br>a všetko dobré<br>v Novom roku 2027</p>
+   <p id="greet">Spokojné prežitie<br>vianočných sviatkov<br>a všetko dobré<br>v Novom roku 2027<br>Vám želá</p>
    <p id="sig">Juraj Jablonický</p>
   </div>
  </div>
@@ -124,11 +123,11 @@ body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
 const URL0='https://juraj145.github.io/pf2027/';
 const ORDER=['sk','en','pl','de','sr'];
 const T={
- sk:{more:'Iné aplikácie',t:'Veselé Vianoce',g:['Spokojné prežitie','vianočných sviatkov','a všetko dobré','v Novom roku 2027'],share:'Zdieľať',ar:'AR',sh:'Poslať pohľadnicu',copy:'Kopírovať',copied:'Odkaz je skopírovaný',close:'Zavrieť',msg:'Veselé Vianoce a všetko dobré v Novom roku 2027! 🎄 Pozrite si pohľadnicu:',noapp:'Ak sa aplikácia neotvorí, skopírujte odkaz a vložte ho do správy.'},
- en:{more:'Other apps',t:'Merry Christmas',g:['A peaceful Christmas','and all the best','in the New Year 2027'],share:'Share',ar:'AR',sh:'Send the card',copy:'Copy',copied:'Link copied',close:'Close',msg:'Merry Christmas and all the best in the New Year 2027! 🎄 See the card:',noapp:'If the app does not open, copy the link and paste it into a message.'},
- pl:{more:'Inne aplikacje',t:'Wesołych Świąt',g:['Spokojnych Świąt','Bożego Narodzenia','i wszystkiego najlepszego','w Nowym Roku 2027'],share:'Udostępnij',ar:'AR',sh:'Wyślij kartkę',copy:'Kopiuj',copied:'Link skopiowany',close:'Zamknij',msg:'Wesołych Świąt i wszystkiego najlepszego w Nowym Roku 2027! 🎄 Zobacz kartkę:',noapp:'Jeśli aplikacja się nie otworzy, skopiuj link i wklej go do wiadomości.'},
- de:{more:'Andere Apps',t:'Frohe Weihnachten',g:['Besinnliche','Weihnachtsfeiertage','und alles Gute','im Neuen Jahr 2027'],share:'Teilen',ar:'AR',sh:'Karte senden',copy:'Kopieren',copied:'Link kopiert',close:'Schließen',msg:'Frohe Weihnachten und alles Gute im Neuen Jahr 2027! 🎄 Zur Karte:',noapp:'Falls sich die App nicht öffnet, kopieren Sie den Link in eine Nachricht.'},
- sr:{more:'Druge aplikacije',t:'Srećan Božić',g:['Mirne božićne praznike','i sve najbolje','u Novoj 2027. godini'],share:'Podeli',ar:'AR',sh:'Pošalji čestitku',copy:'Kopiraj',copied:'Link je kopiran',close:'Zatvori',msg:'Srećan Božić i sve najbolje u Novoj 2027. godini! 🎄 Pogledajte čestitku:',noapp:'Ako se aplikacija ne otvori, kopirajte link i nalepite ga u poruku.'}};
+ sk:{more:'Iné aplikácie',t:'Veselé Vianoce',g:['Spokojné prežitie', 'vianočných sviatkov', 'a všetko dobré', 'v Novom roku 2027', 'Vám želá'],share:'Zdieľať',ar:'AR',sh:'Poslať pohľadnicu',copy:'Kopírovať',copied:'Odkaz je skopírovaný',close:'Zavrieť',msg:'Veselé Vianoce a všetko dobré v Novom roku 2027! 🎄 Pozrite si pohľadnicu:',noapp:'Ak sa aplikácia neotvorí, skopírujte odkaz a vložte ho do správy.'},
+ en:{more:'Other apps',t:'Merry Christmas',g:['A peaceful Christmas', 'and all the best', 'in the New Year 2027', 'wishes you'],share:'Share',ar:'AR',sh:'Send the card',copy:'Copy',copied:'Link copied',close:'Close',msg:'Merry Christmas and all the best in the New Year 2027! 🎄 See the card:',noapp:'If the app does not open, copy the link and paste it into a message.'},
+ pl:{more:'Inne aplikacje',t:'Wesołych Świąt',g:['Spokojnych Świąt', 'Bożego Narodzenia', 'i wszystkiego najlepszego', 'w Nowym Roku 2027', 'życzy'],share:'Udostępnij',ar:'AR',sh:'Wyślij kartkę',copy:'Kopiuj',copied:'Link skopiowany',close:'Zamknij',msg:'Wesołych Świąt i wszystkiego najlepszego w Nowym Roku 2027! 🎄 Zobacz kartkę:',noapp:'Jeśli aplikacja się nie otworzy, skopiuj link i wklej go do wiadomości.'},
+ de:{more:'Andere Apps',t:'Frohe Weihnachten',g:['Besinnliche', 'Weihnachtsfeiertage', 'und alles Gute', 'im Neuen Jahr 2027', 'wünscht Ihnen'],share:'Teilen',ar:'AR',sh:'Karte senden',copy:'Kopieren',copied:'Link kopiert',close:'Schließen',msg:'Frohe Weihnachten und alles Gute im Neuen Jahr 2027! 🎄 Zur Karte:',noapp:'Falls sich die App nicht öffnet, kopieren Sie den Link in eine Nachricht.'},
+ sr:{more:'Druge aplikacije',t:'Srećan Božić',g:['Mirne božićne praznike', 'i sve najbolje', 'u Novoj 2027. godini', 'želi Vam'],share:'Podeli',ar:'AR',sh:'Pošalji čestitku',copy:'Kopiraj',copied:'Link je kopiran',close:'Zatvori',msg:'Srećan Božić i sve najbolje u Novoj 2027. godini! 🎄 Pogledajte čestitku:',noapp:'Ako se aplikacija ne otvori, kopirajte link i nalepite ga u poruku.'}};
 const qs=new URLSearchParams(location.search);
 const STATIC=qs.has('static');
 let L=qs.get('lang');if(!T[L]){const n=(navigator.language||'sk').slice(0,2);L=T[n]?n:n==='cs'?'sk':['hr','bs','me'].includes(n)?'sr':'sk'}

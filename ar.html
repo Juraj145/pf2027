@@ -74,27 +74,27 @@ const T={
  sk:{title:'Veselé Vianoce',ar:'Spustiť AR kameru',v3d:'Zobraziť v 3D bez kamery',
   hint:'Otvorte e-mail s pohľadnicou na počítači a namierte naň kameru mobilu. Pohľadnica ožije.',
   load:'Spúšťam kameru…',aim:'Namierte kameru na pohľadnicu',back:'← Späť',drag:'Potiahnutím otočíte scénu',
-  greet:['Spokojné prežitie','vianočných sviatkov','a všetko dobré','v Novom roku 2027'],
+  greet:['Spokojné prežitie', 'vianočných sviatkov', 'a všetko dobré', 'v Novom roku 2027', 'Vám želá'],
   err:'Kameru sa nepodarilo spustiť. Povoľte prístup ku kamere, alebo zvoľte 3D zobrazenie.'},
  en:{title:'Merry Christmas',ar:'Start AR camera',v3d:'View in 3D (no camera)',
   hint:'Open the e-mail with the card on a computer and point your phone camera at it. The card comes to life.',
   load:'Starting camera…',aim:'Point the camera at the card',back:'← Back',drag:'Drag to rotate the scene',
-  greet:['A peaceful Christmas','and all the best','in the New Year 2027'],
+  greet:['A peaceful Christmas', 'and all the best', 'in the New Year 2027', 'wishes you'],
   err:'The camera could not be started. Allow camera access, or choose the 3D view.'},
  pl:{title:'Wesołych Świąt',ar:'Uruchom kamerę AR',v3d:'Zobacz w 3D bez kamery',
   hint:'Otwórz e-mail z kartką na komputerze i skieruj na nią aparat telefonu. Kartka ożyje.',
   load:'Uruchamiam kamerę…',aim:'Skieruj aparat na kartkę',back:'← Wstecz',drag:'Przeciągnij, aby obrócić scenę',
-  greet:['Spokojnych Świąt','Bożego Narodzenia','i wszystkiego najlepszego','w Nowym Roku 2027'],
+  greet:['Spokojnych Świąt', 'Bożego Narodzenia', 'i wszystkiego najlepszego', 'w Nowym Roku 2027', 'życzy'],
   err:'Nie udało się uruchomić kamery. Zezwól na dostęp do aparatu lub wybierz widok 3D.'},
  de:{title:'Frohe Weihnachten',ar:'AR-Kamera starten',v3d:'In 3D ansehen (ohne Kamera)',
   hint:'Öffnen Sie die E-Mail mit der Karte am Computer und richten Sie die Handykamera darauf. Die Karte erwacht zum Leben.',
   load:'Kamera wird gestartet…',aim:'Richten Sie die Kamera auf die Karte',back:'← Zurück',drag:'Ziehen, um die Szene zu drehen',
-  greet:['Besinnliche','Weihnachtsfeiertage','und alles Gute','im Neuen Jahr 2027'],
+  greet:['Besinnliche', 'Weihnachtsfeiertage', 'und alles Gute', 'im Neuen Jahr 2027', 'wünscht Ihnen'],
   err:'Die Kamera konnte nicht gestartet werden. Erlauben Sie den Kamerazugriff oder wählen Sie die 3D-Ansicht.'},
  sr:{title:'Srećan Božić',ar:'Pokreni AR kameru',v3d:'Prikaži u 3D bez kamere',
   hint:'Otvorite e-poruku sa čestitkom na računaru i usmerite kameru telefona na nju. Čestitka će oživeti.',
   load:'Pokrećem kameru…',aim:'Usmerite kameru na čestitku',back:'← Nazad',drag:'Prevucite da rotirate scenu',
-  greet:['Mirne božićne praznike','i sve najbolje','u Novoj 2027. godini'],
+  greet:['Mirne božićne praznike', 'i sve najbolje', 'u Novoj 2027. godini', 'želi Vam'],
   err:'Kamera nije mogla da se pokrene. Dozvolite pristup kameri ili izaberite 3D prikaz.'}};
 const ORDER=['sk','en','pl','de','sr'];
 let L=(navigator.language||'sk').slice(0,2);if(!T[L])L=L==='cs'?'sk':['hr','bs','sh','me'].includes(L)?'sr':'en';
@@ -108,7 +108,7 @@ const tip=(txt)=>{const e=$('tip');if(txt){e.textContent=txt;e.classList.remove(
 // ---------- helpers ----------
 const H=1000/1500;                     // card height when width = 1
 const cx=x=>x/1500-.5, cy=y=>(.5-y/1000)*H;
-async function fonts(){try{await Promise.all(['400 60px GV','700 60px PFD','italic 30px PFD','500 20px MS'].map(f=>document.fonts.load(f,'ŚżčýąěÁ')))}catch(e){}}
+async function fonts(){try{await Promise.all(['400 60px GV','700 60px PFD','italic 30px PFD','500 20px MS','400 60px GV'].map(f=>document.fonts.load(f,'ŚżčýąěÁ')))}catch(e){}}
 function textTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
 function goldGrad(g,y0,y1){const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'#fff3cf');gr.addColorStop(.55,'#e2b24f');gr.addColorStop(1,'#a8721d');return gr}
 const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
@@ -170,11 +170,11 @@ function buildScene(root,onLang){
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(.58,.37),grMat);gr.position.set(cx(1030),cy(510),.05);G.add(gr);
  function setGreeting(lg){const lines=T[lg].greet;grMat.map=textTex(1280,816,(g,w,h)=>{
    g.fillStyle='rgba(11,26,51,.97)';g.beginPath();g.roundRect(16,16,w-32,h-32,60);g.fill();g.strokeStyle='#d9a945';g.lineWidth=5;g.stroke();
-   g.textAlign='center';g.textBaseline='middle';let fs=96;g.font=`700 ${fs}px PFD`;
-   while(Math.max(...lines.map(l=>g.measureText(l).width))>w-130){fs-=2;g.font=`700 ${fs}px PFD`}
-   const lh=fs*1.18,top=330-(lines.length-1)*lh/2;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=8;
-   lines.forEach((ln,i)=>{g.fillStyle=goldGrad(g,top+i*lh-fs/2,top+i*lh+fs/2);g.fillText(ln,w/2,top+i*lh)});
-   g.font='400 130px GV';g.shadowColor='rgba(255,210,120,.6)';g.shadowBlur=16;g.fillStyle=goldGrad(g,630,760);g.fillText('Juraj Jablonický',w/2,700)});grMat.needsUpdate=true}
+   g.textAlign='center';g.textBaseline='middle';let fs=120;g.font=`400 ${fs}px GV`;
+   while(Math.max(...lines.map(l=>g.measureText(l).width))>w-130||lines.length*fs*1.08>560){fs-=2;g.font=`400 ${fs}px GV`}
+   const lh=fs*1.08,top=320-(lines.length-1)*lh/2;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=8;
+   g.wordSpacing=Math.round(fs*.2)+'px';lines.forEach((ln,i)=>{g.fillStyle=goldGrad(g,top+i*lh-fs/2,top+i*lh+fs/2);g.fillText(ln,w/2,top+i*lh)});g.wordSpacing='12px';
+   g.font='400 130px GV';g.shadowColor='rgba(255,210,120,.6)';g.shadowBlur=16;g.fillStyle=goldGrad(g,630,760);g.fillText('Juraj Jablonický',w/2,715)});grMat.needsUpdate=true}
  let curLang=null;const startIdx=()=>ORDER.indexOf(L);
  upd.push(t=>{const k=ease((t-2.2)/1);const P=3.5,tt=Math.max(0,t-2.2),idx=(startIdx()+Math.floor(tt/P))%ORDER.length,ph=tt%P;
   if(ORDER[idx]!==curLang){curLang=ORDER[idx];setGreeting(curLang);onLang&&onLang(curLang)}
@@ -215,11 +215,13 @@ async function startAR(){
  await fonts();
  try{
   const {MindARThree}=await import('mindar-image-three');
-  const mind=new MindARThree({container:$('ar'),imageTargetSrc:'./card.mind',uiLoading:'no',uiScanning:'no',uiError:'no',filterMinCF:.0001,filterBeta:.001,missTolerance:8,warmupTolerance:3});
+  const mind=new MindARThree({container:$('ar'),imageTargetSrc:'./card.mind',uiLoading:'no',uiScanning:'no',uiError:'no',filterMinCF:.0001,filterBeta:.001,maxTrack:1,missTolerance:8,warmupTolerance:3});
   const {renderer,scene,camera}=mind;renderer.outputColorSpace=THREE.SRGBColorSpace;
-  const anchor=mind.addAnchor(0);const S=buildScene(anchor.group);
-  anchor.onTargetFound=()=>{$('frame').classList.add('hide');tip(null)};
-  anchor.onTargetLost=()=>{$('frame').classList.remove('hide');tip(T[L].aim)};
+  const holder=new THREE.Group();const S=buildScene(holder);let vis=0;
+  const anchors=[0,1,2,3,4].map(i=>{const an=mind.addAnchor(i);
+   an.onTargetFound=()=>{an.group.add(holder);vis++;$('frame').classList.add('hide');tip(null)};
+   an.onTargetLost=()=>{vis=Math.max(0,vis-1);if(!vis){$('frame').classList.remove('hide');tip(T[L].aim)}};return an});
+  const anchor={get visible(){return anchors.some(a=>a.visible)}};
   await mind.start();
   $('loading').classList.add('hide');$('frame').classList.remove('hide');tip(T[L].aim);$('back').style.display='block';
   const clock=new THREE.Clock();let last=0;
