@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://juraj145.github.io/pf2027/">
 <meta property="og:title" content="Veselé Vianoce 🎄 Juraj Jablonický">
-<meta property="og:description" content="Spokojné prežitie vianočných sviatkov a všetko dobré v Novom roku 2027 Vám želá Juraj Jablonický. Otvorte pohľadnicu – aj v rozšírenej realite.">
+<meta property="og:description" content="Spokojné prežitie vianočných sviatkov a všetko dobré v Novom roku 2027 Vám želá Juraj Jablonický. Otvorte 3D pohľadnicu.">
 <meta property="og:image" content="https://juraj145.github.io/pf2027/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,44 +22,22 @@
 @font-face{font-family:GV;src:url(https://cdn.jsdelivr.net/npm/@fontsource/great-vibes@5/files/great-vibes-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:PFD;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:PFD;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:PFD;font-style:italic;src:url(https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/files/playfair-display-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:MS;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/files/montserrat-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:MS;font-weight:500;src:url(https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/files/montserrat-latin-500-normal.woff2) format('woff2')}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:#070f20;color:#f6ead0;font-family:MS,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
-#sky{position:fixed;inset:0;width:100%;height:100%}
-/* gold frame */
-#frame{position:fixed;inset:max(10px,2.2vmin);border:max(2px,.45vmin) solid #d9a945;border-radius:2vmin;pointer-events:none;
- box-shadow:inset 0 0 0 max(5px,1.1vmin) transparent,inset 0 0 0 calc(max(5px,1.1vmin) + 1px) #d9a94566}
-.corner{position:absolute;width:max(44px,9vmin);height:max(44px,9vmin)}
-.corner.tl{left:-2px;top:-2px}.corner.tr{right:-2px;top:-2px;transform:scaleX(-1)}
-.corner.bl{left:-2px;bottom:-2px;transform:scaleY(-1)}.corner.br{right:-2px;bottom:-2px;transform:scale(-1,-1)}
-/* layout */
-#card{position:fixed;inset:max(18px,4vmin);bottom:calc(max(18px,4vmin) + 62px + env(safe-area-inset-bottom));font-size:var(--u,20px);display:grid;grid-template-columns:42% 58%;grid-template-rows:1fr;align-items:center;
- padding-bottom:env(safe-area-inset-bottom)}
-#treeBox{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
-#tree{height:100%;width:100%;max-height:100%}
-#txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;min-width:0;transition:opacity .6s}
-#title{font:400 2.05em/1.15 GV;word-spacing:.15em;color:#f7e3b0;text-shadow:0 0 .25em rgba(247,200,110,.35);white-space:nowrap;margin-bottom:.35em}
-#greet{font:400 1.3em/1.12 GV;word-spacing:.2em;white-space:nowrap;color:#f3dca2;text-shadow:0 0 .2em rgba(247,200,110,.25)}
-#sig{font:400 1.5em/1.3 GV;word-spacing:.12em;color:#f3dca2;margin-top:.15em;white-space:nowrap}
-@media (orientation:portrait){
- #card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch}
- #txt{display:contents}
- #title{grid-row:1;justify-self:center;align-self:end;margin:1vh 0 .5vh}
- #treeBox{grid-row:2}
- #bottom{grid-row:3}
-}
-#bottom{display:flex;flex-direction:column;align-items:center;text-align:center}
-.fade{opacity:0}
-/* toolbar */
-#bar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(max(18px,4vmin) + 6px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;
- background:#0b1a33d9;border:1px solid #d9a94566;border-radius:40px;padding:6px;backdrop-filter:blur(8px);transition:opacity .5s,transform .5s;z-index:5;max-width:94vw;flex-wrap:wrap;justify-content:center}
+html,body{height:100%;overflow:hidden;background:#050b18;color:#f6ead0;font-family:MS,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:none}
+#view{position:fixed;inset:0}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0b1a33 60%,#050b18);z-index:8;transition:opacity .6s;font:400 48px GV;color:#f7e3b0}
+#loading.hide{opacity:0;pointer-events:none}
+#tip{position:fixed;left:0;right:0;margin:0 auto;width:max-content;max-width:90vw;top:calc(14px + env(safe-area-inset-top));z-index:5;background:#0b1a33cc;border:1px solid #d9a94566;color:#f3dca2;padding:8px 16px;border-radius:30px;font:500 13px MS;transition:opacity .6s}
+#tip.hide{opacity:0}
+#bar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;
+ background:#0b1a33d9;border:1px solid #d9a94566;border-radius:40px;padding:6px;backdrop-filter:blur(8px);transition:opacity .5s,transform .5s;z-index:5}
 #bar.hide{opacity:0;transform:translateY(20px);pointer-events:none}
-#bar button,#bar a{min-height:44px;min-width:44px;justify-content:center;border:0;border-radius:30px;padding:0 13px;font:500 14px MS;background:transparent;color:#f3dca2;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#bar button{min-height:44px;min-width:44px;justify-content:center;border:0;border-radius:30px;padding:0 13px;font:500 14px MS;background:transparent;color:#f3dca2;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 #bar .gold{background:linear-gradient(#f5d98a,#d9a945);color:#0b1a33}
-#bar button:focus-visible,#bar a:focus-visible,.sheet a:focus-visible,.sheet button:focus-visible{outline:2px solid #fff3c8;outline-offset:2px}
-/* share sheet */
+button:focus-visible,a:focus-visible{outline:2px solid #fff3c8;outline-offset:2px}
 #share{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:10}
 #share.on{display:flex}
 .sheet{background:#0f2447;border:1px solid #d9a94566;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));width:min(520px,100%);text-align:center}
@@ -67,41 +45,25 @@ body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .apps a,.apps button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;background:#ffffff0d;color:#f6ead0;text-decoration:none;font:500 13px MS;border:0;cursor:pointer}
 .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 20px MS}
-.sheet .close{margin-top:6px;min-height:44px;width:100%;border-radius:30px;border:1.5px solid #d9a94588;background:transparent;color:#f3dca2;font:500 15px MS}
-.vids{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.vids a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;background:#ffffff0d;color:#f3dca2;text-decoration:none;font:500 14px MS}
 .more{width:100%;min-height:44px;border-radius:14px;border:0;background:#ffffff0d;color:#f3dca2;font:500 14px MS;margin-bottom:10px;cursor:pointer}
+.vids{display:flex;gap:10px;justify-content:center;margin-bottom:10px}.vids a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;background:#ffffff0d;color:#f3dca2;text-decoration:none;font:500 14px MS}
 .sheet .msg{font-size:13px;color:#b9c6dc;min-height:1.2em}
-.rot{position:fixed;top:calc(max(18px,4vmin) + 4px);right:calc(max(18px,4vmin) + 4px);z-index:5}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sheet .close{margin-top:6px;min-height:44px;width:100%;border-radius:30px;border:1.5px solid #d9a94588;background:transparent;color:#f3dca2;font:500 15px MS}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 </head>
 <body>
-<canvas id="sky"></canvas>
-<div id="frame">
- <svg class="corner tl" viewBox="0 0 120 120" fill="none" stroke="#e0b04e" stroke-width="3"><path d="M10 80C10 30 30 10 80 10"/><path d="M22 116C22 50 50 22 116 22" stroke-width="1.5"/><circle cx="30" cy="30" r="8" fill="#e0b04e"/></svg>
- <svg class="corner tr" viewBox="0 0 120 120" fill="none" stroke="#e0b04e" stroke-width="3"><path d="M10 80C10 30 30 10 80 10"/><path d="M22 116C22 50 50 22 116 22" stroke-width="1.5"/><circle cx="30" cy="30" r="8" fill="#e0b04e"/></svg>
- <svg class="corner bl" viewBox="0 0 120 120" fill="none" stroke="#e0b04e" stroke-width="3"><path d="M10 80C10 30 30 10 80 10"/><path d="M22 116C22 50 50 22 116 22" stroke-width="1.5"/><circle cx="30" cy="30" r="8" fill="#e0b04e"/></svg>
- <svg class="corner br" viewBox="0 0 120 120" fill="none" stroke="#e0b04e" stroke-width="3"><path d="M10 80C10 30 30 10 80 10"/><path d="M22 116C22 50 50 22 116 22" stroke-width="1.5"/><circle cx="30" cy="30" r="8" fill="#e0b04e"/></svg>
-</div>
-
-<main id="card" aria-live="polite">
- <div id="treeBox"><svg id="tree" viewBox="30 30 600 880" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vianočný stromček s darčekmi"></svg></div>
- <div id="txt">
-  <h1 id="title">Veselé Vianoce</h1>
-  <div id="bottom">
-   <p id="greet">Spokojné prežitie<br>vianočných sviatkov<br>a všetko dobré<br>v Novom roku 2027<br>Vám želá</p>
-   <p id="sig">Juraj Jablonický</p>
-  </div>
- </div>
-</main>
-
+<div id="view"></div>
+<div id="loading">Veselé Vianoce</div>
+<div id="tip" class="hide"></div>
 <nav id="bar" aria-label="Ovládanie">
  <button id="b-lang" aria-label="Jazyk">SK</button>
  <button id="b-share" class="gold"></button>
- <a id="b-ar" href="./ar.html"></a>
  <button id="b-fs" aria-label="Celá obrazovka">⛶</button>
 </nav>
-
 <div id="share" role="dialog" aria-modal="true" aria-labelledby="sh-t">
  <div class="sheet">
   <h2 id="sh-t"></h2>
@@ -118,113 +80,201 @@ body{background:radial-gradient(ellipse at 30% 30%,#1b3a6b,#0f2447 55%,#050b18)}
  </div>
 </div>
 
-<script>
-{
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const URL0='https://juraj145.github.io/pf2027/';
 const ORDER=['sk','en','pl','de','sr'];
 const T={
- sk:{more:'Iné aplikácie',t:'Veselé Vianoce',g:['Spokojné prežitie', 'vianočných sviatkov', 'a všetko dobré', 'v Novom roku 2027', 'Vám želá'],share:'Zdieľať',ar:'AR',sh:'Poslať pohľadnicu',copy:'Kopírovať',copied:'Odkaz je skopírovaný',close:'Zavrieť',msg:'Veselé Vianoce a všetko dobré v Novom roku 2027! 🎄 Pozrite si pohľadnicu:',noapp:'Ak sa aplikácia neotvorí, skopírujte odkaz a vložte ho do správy.'},
- en:{more:'Other apps',t:'Merry Christmas',g:['A peaceful Christmas', 'and all the best', 'in the New Year 2027', 'wishes you'],share:'Share',ar:'AR',sh:'Send the card',copy:'Copy',copied:'Link copied',close:'Close',msg:'Merry Christmas and all the best in the New Year 2027! 🎄 See the card:',noapp:'If the app does not open, copy the link and paste it into a message.'},
- pl:{more:'Inne aplikacje',t:'Wesołych Świąt',g:['Spokojnych Świąt', 'Bożego Narodzenia', 'i wszystkiego najlepszego', 'w Nowym Roku 2027', 'życzy'],share:'Udostępnij',ar:'AR',sh:'Wyślij kartkę',copy:'Kopiuj',copied:'Link skopiowany',close:'Zamknij',msg:'Wesołych Świąt i wszystkiego najlepszego w Nowym Roku 2027! 🎄 Zobacz kartkę:',noapp:'Jeśli aplikacja się nie otworzy, skopiuj link i wklej go do wiadomości.'},
- de:{more:'Andere Apps',t:'Frohe Weihnachten',g:['Besinnliche', 'Weihnachtsfeiertage', 'und alles Gute', 'im Neuen Jahr 2027', 'wünscht Ihnen'],share:'Teilen',ar:'AR',sh:'Karte senden',copy:'Kopieren',copied:'Link kopiert',close:'Schließen',msg:'Frohe Weihnachten und alles Gute im Neuen Jahr 2027! 🎄 Zur Karte:',noapp:'Falls sich die App nicht öffnet, kopieren Sie den Link in eine Nachricht.'},
- sr:{more:'Druge aplikacije',t:'Srećan Božić',g:['Mirne božićne praznike', 'i sve najbolje', 'u Novoj 2027. godini', 'želi Vam'],share:'Podeli',ar:'AR',sh:'Pošalji čestitku',copy:'Kopiraj',copied:'Link je kopiran',close:'Zatvori',msg:'Srećan Božić i sve najbolje u Novoj 2027. godini! 🎄 Pogledajte čestitku:',noapp:'Ako se aplikacija ne otvori, kopirajte link i nalepite ga u poruku.'}};
+ sk:{title:'Veselé Vianoce',ar:'Spustiť AR kameru',v3d:'Zobraziť v 3D bez kamery',
+  hint:'Otvorte e-mail s pohľadnicou na počítači a namierte naň kameru mobilu. Pohľadnica ožije.',
+  load:'Spúšťam kameru…',aim:'Namierte kameru na pohľadnicu',back:'← Späť',drag:'Potiahnutím otočíte scénu',
+  greet:['Spokojné prežitie', 'vianočných sviatkov', 'a všetko dobré', 'v Novom roku 2027', 'Vám želá'],
+  err:'Kameru sa nepodarilo spustiť. Povoľte prístup ku kamere, alebo zvoľte 3D zobrazenie.'},
+ en:{title:'Merry Christmas',ar:'Start AR camera',v3d:'View in 3D (no camera)',
+  hint:'Open the e-mail with the card on a computer and point your phone camera at it. The card comes to life.',
+  load:'Starting camera…',aim:'Point the camera at the card',back:'← Back',drag:'Drag to rotate the scene',
+  greet:['A peaceful Christmas', 'and all the best', 'in the New Year 2027', 'wishes you'],
+  err:'The camera could not be started. Allow camera access, or choose the 3D view.'},
+ pl:{title:'Wesołych Świąt',ar:'Uruchom kamerę AR',v3d:'Zobacz w 3D bez kamery',
+  hint:'Otwórz e-mail z kartką na komputerze i skieruj na nią aparat telefonu. Kartka ożyje.',
+  load:'Uruchamiam kamerę…',aim:'Skieruj aparat na kartkę',back:'← Wstecz',drag:'Przeciągnij, aby obrócić scenę',
+  greet:['Spokojnych Świąt', 'Bożego Narodzenia', 'i wszystkiego najlepszego', 'w Nowym Roku 2027', 'życzy'],
+  err:'Nie udało się uruchomić kamery. Zezwól na dostęp do aparatu lub wybierz widok 3D.'},
+ de:{title:'Frohe Weihnachten',ar:'AR-Kamera starten',v3d:'In 3D ansehen (ohne Kamera)',
+  hint:'Öffnen Sie die E-Mail mit der Karte am Computer und richten Sie die Handykamera darauf. Die Karte erwacht zum Leben.',
+  load:'Kamera wird gestartet…',aim:'Richten Sie die Kamera auf die Karte',back:'← Zurück',drag:'Ziehen, um die Szene zu drehen',
+  greet:['Besinnliche', 'Weihnachtsfeiertage', 'und alles Gute', 'im Neuen Jahr 2027', 'wünscht Ihnen'],
+  err:'Die Kamera konnte nicht gestartet werden. Erlauben Sie den Kamerazugriff oder wählen Sie die 3D-Ansicht.'},
+ sr:{title:'Srećan Božić',ar:'Pokreni AR kameru',v3d:'Prikaži u 3D bez kamere',
+  hint:'Otvorite e-poruku sa čestitkom na računaru i usmerite kameru telefona na nju. Čestitka će oživeti.',
+  load:'Pokrećem kameru…',aim:'Usmerite kameru na čestitku',back:'← Nazad',drag:'Prevucite da rotirate scenu',
+  greet:['Mirne božićne praznike', 'i sve najbolje', 'u Novoj 2027. godini', 'želi Vam'],
+  err:'Kamera nije mogla da se pokrene. Dozvolite pristup kameri ili izaberite 3D prikaz.'}};
+
+const S2={sk:{share:'Zdieľať',sh:'Poslať pohľadnicu',copy:'Kopírovať',copied:'Odkaz je skopírovaný',close:'Zavrieť',more:'Iné aplikácie',msg:'Veselé Vianoce a všetko dobré v Novom roku 2027! 🎄 Pozrite si pohľadnicu:',noapp:'Ak sa aplikácia neotvorí, skopírujte odkaz a vložte ho do správy.'},
+ en:{share:'Share',sh:'Send the card',copy:'Copy',copied:'Link copied',close:'Close',more:'Other apps',msg:'Merry Christmas and all the best in the New Year 2027! 🎄 See the card:',noapp:'If the app does not open, copy the link and paste it into a message.'},
+ pl:{share:'Udostępnij',sh:'Wyślij kartkę',copy:'Kopiuj',copied:'Link skopiowany',close:'Zamknij',more:'Inne aplikacje',msg:'Wesołych Świąt i wszystkiego najlepszego w Nowym Roku 2027! 🎄 Zobacz kartkę:',noapp:'Jeśli aplikacja się nie otworzy, skopiuj link i wklej go do wiadomości.'},
+ de:{share:'Teilen',sh:'Karte senden',copy:'Kopieren',copied:'Link kopiert',close:'Schließen',more:'Andere Apps',msg:'Frohe Weihnachten und alles Gute im Neuen Jahr 2027! 🎄 Zur Karte:',noapp:'Falls sich die App nicht öffnet, kopieren Sie den Link in eine Nachricht.'},
+ sr:{share:'Podeli',sh:'Pošalji čestitku',copy:'Kopiraj',copied:'Link je kopiran',close:'Zatvori',more:'Druge aplikacije',msg:'Srećan Božić i sve najbolje u Novoj 2027. godini! 🎄 Pogledajte čestitku:',noapp:'Ako se aplikacija ne otvori, kopirajte link i nalepite ga u poruku.'}};
 const qs=new URLSearchParams(location.search);
-const STATIC=qs.has('static');
 let L=qs.get('lang');if(!T[L]){const n=(navigator.language||'sk').slice(0,2);L=T[n]?n:n==='cs'?'sk':['hr','bs','me'].includes(n)?'sr':'sk'}
-let auto=!STATIC&&!qs.get('lang');
 const $=id=>document.getElementById(id);
+const tip=(txt)=>{const e=$('tip');if(txt){e.textContent=txt;e.classList.remove('hide')}else e.classList.add('hide')};
+// ---------- helpers ----------
+const H=1000/1500;                     // card height when width = 1
+const cx=x=>x/1500-.5, cy=y=>(.5-y/1000)*H;
+async function fonts(){try{await Promise.all(['400 60px GV','700 60px PFD','italic 30px PFD','500 20px MS','400 60px GV'].map(f=>document.fonts.load(f,'ŚżčýąěÁ')))}catch(e){}}
+function textTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+function goldGrad(g,y0,y1){const gr=g.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'#fff3cf');gr.addColorStop(.55,'#e2b24f');gr.addColorStop(1,'#a8721d');return gr}
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+const elastic=t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*2.094)+1;
 
-/* ---------- tree SVG (same drawing as the printed card) ---------- */
-(function(){let s=20271224;const R=()=>((s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909),(s>>>0)/4294967296));
- for(let i=0;i<420*3+60;i++)R(); // keep the same random sequence offset roughly like the card
- let h=`<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#e0b04e"/><stop offset="1" stop-color="#a8721d"/></linearGradient>
- <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
- <radialGradient id="red"><stop offset="0" stop-color="#ff8a80"/><stop offset=".6" stop-color="#c62828"/><stop offset="1" stop-color="#6d0f0f"/></radialGradient>
- <radialGradient id="grn"><stop offset="0" stop-color="#9be7c4"/><stop offset=".6" stop-color="#1f8a5b"/><stop offset="1" stop-color="#0b3d27"/></radialGradient>
- <style>.tw{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.25}to{opacity:1}}.pulse{animation:pu 2.4s ease-in-out infinite alternate;transform-origin:330px 150px}@keyframes pu{from{opacity:.6;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}</style></defs>`;
- const tx=330,TOP=150,bot=800;
- h+=`<circle class="pulse" cx="${tx}" cy="${TOP}" r="110" fill="url(#glow)"/>`;
- h+=`<rect x="${tx-26}" y="${bot}" width="52" height="60" rx="6" fill="#6b4a2b" stroke="#a8721d" stroke-width="2"/>`;
- const tiers=[[TOP+30,TOP+190,120],[TOP+140,TOP+340,175],[TOP+270,TOP+490,230],[TOP+410,bot,268]];
- for(const [y0,y1,w] of tiers){h+=`<path d="M${tx} ${y0} Q${tx-w*.35} ${(y0+y1)/2} ${tx-w} ${y1} Q${tx-w*.5} ${y1+22} ${tx} ${y1-6} Q${tx+w*.5} ${y1+22} ${tx+w} ${y1} Q${tx+w*.35} ${(y0+y1)/2} ${tx} ${y0}Z" fill="#14532d" stroke="#2e8b57" stroke-width="2"/>`;
-  for(let i=0;i<70;i++){const t=R(),yy=y0+(y1-y0)*t,ww=w*t*.9,xx=tx+(R()*2-1)*ww;h+=`<path d="M${xx} ${yy} l${(R()-.5)*14} ${8+R()*8}" stroke="#3fae6d" stroke-width="1.6" opacity=".7"/>`}}
- for(let g=0;g<5;g++){const y=TOP+110+g*130,w=70+g*58;h+=`<path d="M${tx-w} ${y} Q${tx} ${y+55+g*6} ${tx+w} ${y-25}" fill="none" stroke="url(#gold)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`}
- const orn=[[300,330,'red',16],[370,300,'gold',11],[260,470,'grn',18],[395,440,'red',14],[330,560,'gold',15],[200,640,'red',17],[440,610,'grn',16],[285,700,'gold',12],[150,770,'grn',15],[505,760,'red',18],[380,740,'gold',13],[240,560,'gold',10],[460,520,'gold',9],[345,640,'red',11]];
- for(const [x,y,c,r] of orn){h+=`<line x1="${x}" y1="${y-r-6}" x2="${x}" y2="${y-r}" stroke="#d9b45a" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${c})" stroke="#2a1a05" stroke-width=".8"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.25}" fill="#fff" opacity=".6"/>`}
- for(let i=0;i<46;i++){const t=R(),y=TOP+60+(bot-TOP-60)*t,w=285*t*.85,x=tx+(R()*2-1)*w;h+=`<g class="tw" style="animation-delay:${(R()*1.6).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="7" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="2.2" fill="#fff6d0"/></g>`}
- let p='';for(let i=0;i<10;i++){const r=i%2?20:48,a=Math.PI/5*i-Math.PI/2;p+=`${tx+r*Math.cos(a)},${TOP+r*Math.sin(a)} `}
- h+=`<polygon points="${p}" fill="url(#gold)" stroke="#fff3c8" stroke-width="2"/>`;
- for(const [x,y,w,hh,c] of [[185,815,90,70,'#b71c1c'],[460,825,80,60,'#1565c0'],[540,840,58,46,'#2e7d32']]){h+=`<rect x="${x-w/2}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${c}" stroke="#0005"/><rect x="${x-6}" y="${y}" width="12" height="${hh}" fill="url(#gold)"/><rect x="${x-w/2}" y="${y+hh/2-5}" width="${w}" height="10" fill="url(#gold)"/><path d="M${x} ${y} c-20 -25 -38 -5 -18 2 M${x} ${y} c20 -25 38 -5 18 2" fill="none" stroke="#f0c75e" stroke-width="5"/>`}
- if(STATIC)h=h.replace(/class="(tw|pulse)"/g,'');
- $('tree').innerHTML=h})();
+// ---------- the animated scene (shared by AR and 3D view) ----------
+function buildScene(root,onLang,lay){const PP=lay.P,ts=lay.ts,CH=lay.H;
+ const G=new THREE.Group();root.add(G);
+ const upd=[];let t0=null;
 
-/* ---------- text fitting: biggest size that fits on this screen ---------- */
-const card=$('card');
-function fit(){
- const portrait=innerHeight>innerWidth;
- const W=card.clientWidth,H=card.clientHeight;
- const colW=portrait?W*.9:W*.58*.92;
- const budgetH=portrait?H*.55:H*.9;
- const probe=u=>{card.style.setProperty('--u',u+'px');document.documentElement.style.setProperty('--u',u+'px');
-  const t=$('title'),g=$('greet'),s=$('sig');
-  t.style.fontSize='';const wOk=g.scrollWidth<=colW&&s.scrollWidth<=colW;
-  const hSum=t.offsetHeight+g.offsetHeight+s.offsetHeight+u*1.6;
-  return wOk&&hSum<=budgetH};
- let lo=8,hi=200;for(let i=0;i<18;i++){const m=(lo+hi)/2;probe(m)?lo=m:hi=m}
- probe(Math.floor(lo));
- const t=$('title');let tf=parseFloat(getComputedStyle(t).fontSize);while(t.scrollWidth>colW&&tf>10){tf-=1;t.style.fontSize=tf+'px'}
+ // --- Christmas tree
+ const tree=new THREE.Group();tree.position.set(...PP(330,860),.1);G.add(tree);
+ const green=new THREE.MeshStandardMaterial({color:0x1d6b3e,roughness:.7,flatShading:true,side:THREE.DoubleSide,emissive:0x0a2a15});
+ const spinG=new THREE.Group();tree.add(spinG);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.018,.024,.06,10),new THREE.MeshStandardMaterial({color:0x6b4a2b,roughness:.9}));trunk.position.y=.03;tree.add(trunk);
+ const tiers=[[.17,.2,.11],[.14,.17,.22],[.105,.14,.32],[.07,.11,.41]];
+ tiers.forEach(([r,h,y])=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,18,1,true),green);m.position.y=y;spinG.add(m)});
+ // star
+ const shape=new THREE.Shape();for(let i=0;i<10;i++){const r=i%2?.014:.034,a=i/10*Math.PI*2+Math.PI/2;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y)}
+ const star=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.01,bevelEnabled:true,bevelSize:.003,bevelThickness:.003,bevelSegments:2}),
+  new THREE.MeshStandardMaterial({color:0xffd56a,emissive:0xffb020,emissiveIntensity:.9,metalness:.6,roughness:.25}));
+ star.geometry.center();star.position.y=.505;tree.add(star);
+ const starLight=new THREE.PointLight(0xffd27a,1.2,.8,1.5);starLight.position.y=.5;tree.add(starLight);
+ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:textTex(128,128,(g)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,230,160,.9)');r.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+ halo.scale.set(.2,.2,1);halo.position.y=.505;tree.add(halo);
+ // ornaments + lights spiralling around tree
+ const ornCols=[0xc62828,0xe0b04e,0x1f8a5b,0xc62828,0xe0b04e,0x2f6fd0];const orns=[];
+ for(let i=0;i<34;i++){const f=i/34,y=.08+f*.36,r=(.17*(1-f*.86))+.004,a=i*2.35;
+  const col=ornCols[i%ornCols.length];
+  const m=new THREE.Mesh(new THREE.SphereGeometry(i%3?.0085:.012,14,10),new THREE.MeshStandardMaterial({color:col,metalness:.7,roughness:.2,emissive:col,emissiveIntensity:.15}));
+  m.position.set(Math.cos(a)*r,y-.02+(i%3)*.01,Math.sin(a)*r);spinG.add(m);orns.push(m)}
+ const bulbs=new THREE.Group();spinG.add(bulbs);const bulbMats=[];
+ for(let i=0;i<70;i++){const f=i/70,y=.07+f*.39,r=.175*(1-f*.86)+.006,a=f*Math.PI*2*5;
+  const mat=new THREE.MeshBasicMaterial({color:0xfff2b0});bulbMats.push(mat);const b=new THREE.Mesh(new THREE.SphereGeometry(.0045,8,6),mat);b.position.set(Math.cos(a)*r,y,Math.sin(a)*r);bulbs.add(b)}
+ tree.scale.setScalar(.0001);
+ upd.push(t=>{const k=elastic((t-.2)/1.6);tree.scale.setScalar(Math.max(k*ts,.0001));spinG.rotation.y=t*.35;star.rotation.y=Math.sin(t*1.3)*.5;
+  halo.material.opacity=.7+Math.sin(t*3)*.3;bulbMats.forEach((m,i)=>m.color.setHSL(.12,1,.55+.4*Math.max(0,Math.sin(t*4+i*1.7))));
+  orns.forEach((o,i)=>o.material.emissiveIntensity=.12+.25*Math.max(0,Math.sin(t*2+i)))});
+
+ // --- gifts
+ const gifts=[[185,0xb71c1c,.07],[470,0x1565c0,.06],[545,0x2e7d32,.045]];
+ gifts.forEach(([vx,col,s0],i)=>{const s=s0*ts,[x,gy]=PP(vx,890);const g=new THREE.Group();g.position.set(x,gy,.16);G.add(g);
+  const box=new THREE.Mesh(new THREE.BoxGeometry(s,s*.8,s),new THREE.MeshStandardMaterial({color:col,roughness:.5}));box.position.y=s*.4;g.add(box);
+  const gold=new THREE.MeshStandardMaterial({color:0xe0b04e,metalness:.8,roughness:.25});
+  const r1=new THREE.Mesh(new THREE.BoxGeometry(s*1.02,s*.82,s*.18),gold);r1.position.y=s*.4;g.add(r1);
+  const r2=new THREE.Mesh(new THREE.BoxGeometry(s*.18,s*.82,s*1.02),gold);r2.position.y=s*.4;g.add(r2);
+  const bow=new THREE.Mesh(new THREE.TorusKnotGeometry(s*.12,s*.04,40,6,2,3),gold);bow.position.y=s*.86;g.add(bow);
+  g.scale.setScalar(.0001);
+  upd.push(t=>{const k=elastic((t-1-i*.25)/1.2);g.scale.setScalar(Math.max(k,.0001));g.position.y=gy+Math.abs(Math.sin(t*2.2+i))*.012*k;g.rotation.y=Math.sin(t*.8+i)*.4})});
+
+ // --- "PF 2027" floating sign
+ const pfTex=textTex(1024,300,(g,w,h)=>{g.font='700 220px PFD';g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(255,200,90,.6)';g.shadowBlur=30;g.fillStyle=goldGrad(g,40,260);g.fillText('2027',w/2,h/2+10)});
+ const pf=new THREE.Mesh(new THREE.PlaneGeometry(.56,.164),new THREE.MeshBasicMaterial({map:pfTex,transparent:true,depthWrite:false}));
+ pf.position.set(cx(1040),H/2+.07,.02);pf.visible=lay.land;G.add(pf);
+ upd.push(t=>{const k=ease((t-.6)/1.2);pf.position.z=.02+k*.12;pf.position.y=H/2+.03+k*.05+Math.sin(t*1.6)*.01*k;pf.rotation.y=Math.sin(t*.9)*.18*k;pf.rotation.x=-.1*k;pf.material.opacity=k});
+
+ // --- greeting ribbon (language dependent)
+ const grMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,opacity:0});
+ const gr=new THREE.Mesh(new THREE.PlaneGeometry(.58,.37),grMat);gr.position.set(cx(1030),cy(510),.05);gr.visible=lay.land;G.add(gr);
+ function setGreeting(lg){const lines=T[lg].greet;grMat.map=textTex(1280,816,(g,w,h)=>{
+   g.fillStyle='rgba(11,26,51,.97)';g.beginPath();g.roundRect(16,16,w-32,h-32,60);g.fill();g.strokeStyle='#d9a945';g.lineWidth=5;g.stroke();
+   g.textAlign='center';g.textBaseline='middle';let fs=120;g.font=`400 ${fs}px GV`;
+   while(Math.max(...lines.map(l=>g.measureText(l).width))>w-130||lines.length*fs*1.08>560){fs-=2;g.font=`400 ${fs}px GV`}
+   const lh=fs*1.08,top=320-(lines.length-1)*lh/2;g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=8;
+   g.wordSpacing=Math.round(fs*.2)+'px';lines.forEach((ln,i)=>{g.fillStyle=goldGrad(g,top+i*lh-fs/2,top+i*lh+fs/2);g.fillText(ln,w/2,top+i*lh)});g.wordSpacing='12px';
+   g.font='400 130px GV';g.shadowColor='rgba(255,210,120,.6)';g.shadowBlur=16;g.fillStyle=goldGrad(g,630,760);g.fillText('Juraj Jablonický',w/2,715)});grMat.needsUpdate=true}
+ let curLang=null;const startIdx=()=>ORDER.indexOf(L);
+ upd.push(t=>{const k=ease((t-2.2)/1);const P=3.5,tt=Math.max(0,t-2.2),idx=(startIdx()+Math.floor(tt/P))%ORDER.length,ph=tt%P;
+  if(ORDER[idx]!==curLang){curLang=ORDER[idx];setGreeting(curLang);onLang&&onLang(curLang)}
+  const f=t<3.2?1:Math.min(1,ph/.3,(P-ph)/.3);grMat.opacity=k*f;gr.position.z=.05+k*.1;gr.position.y=cy(510)+Math.sin(t*1.3+1)*.006;gr.scale.setScalar(.85+.15*k)});
+
+ // --- falling snow
+ const N=700,pos=new Float32Array(N*3),vel=new Float32Array(N);
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ for(let i=0;i<N;i++){pos[i*3]=rnd(-.62,.62);pos[i*3+1]=rnd(-CH/2,CH/2+.1);pos[i*3+2]=rnd(0,.55);vel[i]=rnd(.03,.09)}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const flakeTex=textTex(64,64,(g)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
+ const snow=new THREE.Points(sg,new THREE.PointsMaterial({size:.012,map:flakeTex,transparent:true,depthWrite:false,opacity:0}));G.add(snow);
+ upd.push((t,dt)=>{snow.material.opacity=ease(t/1.5)*.95;for(let i=0;i<N;i++){pos[i*3+1]-=vel[i]*dt;pos[i*3]+=Math.sin(t+i)*.012*dt;if(pos[i*3+1]<-CH/2){pos[i*3+1]=CH/2+.1;pos[i*3]=rnd(-.62,.62)}}sg.attributes.position.needsUpdate=true});
+
+ // --- New-Year fireworks
+ const FW=[],P=160,cols=[0xffd56a,0xff5a5a,0x7fd8ff,0xb6ff8a,0xff9be8];
+ for(let f=0;f<3;f++){const p=new Float32Array(P*3),v=new Float32Array(P*3);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const m=new THREE.Points(geo,new THREE.PointsMaterial({size:.014,map:flakeTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));G.add(m);FW.push({p,v,geo,m,born:-9,next:3.5+f*1.3})}
+ upd.push((t,dt)=>{for(const fw of FW){if(t>fw.next){fw.born=t;fw.next=t+3.6+Math.random()*1.5;const ox=lay.land?rnd(-.1,.45):rnd(-.38,.38)*(Math.random()<.5?1:1),oy=lay.land?rnd(.3,.5):PP(330,150)[1]+rnd(-.05,.15),oz=rnd(.2,.35);
+   fw.m.material.color.setHex(cols[Math.floor(Math.random()*cols.length)]);
+   for(let i=0;i<P;i++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u),sp=rnd(.12,.2);fw.p.set([ox,oy,oz],i*3);fw.v.set([s*Math.cos(th)*sp,u*sp,s*Math.sin(th)*sp],i*3)}}
+  const age=t-fw.born;if(age<2.2){fw.m.material.opacity=Math.max(0,1-age/2.2);fw.m.material.size=.014*(1+age*.3);
+   for(let i=0;i<P*3;i+=3){fw.p[i]+=fw.v[i]*dt;fw.p[i+1]+=fw.v[i+1]*dt;fw.p[i+2]+=fw.v[i+2]*dt;fw.v[i+1]-=.09*dt;fw.v[i]*=.985;fw.v[i+1]*=.985;fw.v[i+2]*=.985}
+   fw.geo.attributes.position.needsUpdate=true}else fw.m.material.opacity=0}});
+
+ // lights
+ root.add(new THREE.HemisphereLight(0xdfe9ff,0x223355,1.1));
+ const d=new THREE.DirectionalLight(0xffffff,1.4);d.position.set(.4,.8,1);root.add(d);
+
+ return{restart(){t0=null;curLang=null},
+  update(now,dt){if(t0===null)t0=now;const t=now-t0;upd.forEach(f=>f(t,Math.min(dt,.05)))}};
 }
-function setLang(l,instant){L=l;const t=T[l];document.documentElement.lang=l;
- const apply=()=>{$('title').textContent=t.t;$('greet').innerHTML=t.g.join('<br>');$('b-lang').textContent=l.toUpperCase();
-  $('b-share').textContent=t.share;$('b-ar').textContent='✨ '+t.ar;$('sh-t').textContent=t.sh;$('s-cpl').textContent=t.copy;$('s-morel').textContent=t.more;document.querySelectorAll('.vids span').forEach(e=>e.textContent=l==='pl'?'Wideo':'Video');$('s-x').textContent=t.close;fit()};
- if(instant){apply();return}
- const els=[$('title'),$('greet')];els.forEach(e=>e.classList.add('fade'));
- setTimeout(()=>{apply();els.forEach(e=>e.classList.remove('fade'))},600)}
-['title','greet'].forEach(id=>$(id).style.transition='opacity .6s');
 
-/* ---------- snow + stars ---------- */
-const cv=$('sky'),cx=cv.getContext('2d');let flakes=[],stars=[],dpr=1;
-function size(){dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
- const n=Math.round(innerWidth*innerHeight/5000);
- stars=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.3+.3,a:Math.random()*.6+.2}));
- flakes=Array.from({length:Math.round(n*.5)},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.6+1,v:Math.random()*.04+.02,p:Math.random()*6}))}
-let last=performance.now();
-function draw(now){const dt=Math.min((now-last)/1000,.05);last=now;const w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);
- for(const s of stars){cx.globalAlpha=s.a;cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x*w,s.y*h,s.r*dpr,0,7);cx.fill()}
- cx.fillStyle='#fff';
- for(const f of flakes){if(!STATIC){f.y+=f.v*dt;f.x+=Math.sin(now/1000+f.p)*.004*dt;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
-  cx.globalAlpha=.85;cx.beginPath();cx.arc(f.x*w,f.y*h,f.r*dpr,0,7);cx.fill()}
- cx.globalAlpha=1;if(!STATIC&&!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(draw)}
-
-/* ---------- toolbar, share ---------- */
+// ---------- layouts: landscape card / portrait card ----------
+const PT={"left": 224.043, "top": 246.966, "s": 1.053};
+const HP=1920/1080;
+const LAY={land:{land:true,H:H,P:(x,y)=>[cx(x),cy(y)],ts:1,tex:'card-'},
+ port:{land:false,H:HP,P:(x,y)=>[(PT.left+(x-30)*PT.s)/1080-.5,(.5-(PT.top+(y-30)*PT.s)/1920)*HP],ts:1500*PT.s/1080,tex:'cardp-'}};
+// ---------- the 3D card ----------
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;$('view').appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x070f20);
+const camera=new THREE.PerspectiveCamera(40,1,.01,30);
+const ctl=new OrbitControls(camera,renderer.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.minAzimuthAngle=-1.1;ctl.maxAzimuthAngle=1.1;ctl.minPolarAngle=.6;ctl.maxPolarAngle=2.5;
+const tl=new THREE.TextureLoader(),texCache={};
+const tex=n=>texCache[n]||(texCache[n]=tl.load('./'+n+'.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8}));
+let cur=null,mode=null,curLang=L;
+function build(){L=curLang;const m=innerWidth>=innerHeight?'land':'port';if(m===mode)return;mode=m;const lay=LAY[m];
+ if(cur){scene.remove(cur.root);cur.root.traverse(o=>{o.geometry&&o.geometry.dispose()})}
+ const root=new THREE.Group();scene.add(root);
+ const card=new THREE.Mesh(new THREE.PlaneGeometry(1,lay.H),new THREE.MeshBasicMaterial({map:tex(lay.tex+curLang)}));root.add(card);
+ const S=buildScene(root,l=>{curLang=l;card.material.map=tex(lay.tex+l);card.material.needsUpdate=true;$('b-lang').textContent=l.toUpperCase();setUi(l)},lay);
+ cur={root,S,lay};fitCam(true)}
+function fitCam(reset){const a=innerWidth/innerHeight,lay=cur.lay,t=Math.tan(THREE.MathUtils.degToRad(20));
+ const extraTop=lay.land?.13:.02;const h=lay.H+extraTop+.05,w=1.06;
+ const d=Math.max(h/(2*t),w/(2*t*a))+.06;
+ renderer.setSize(innerWidth,innerHeight);camera.aspect=a;camera.updateProjectionMatrix();
+ ctl.minDistance=d*.45;ctl.maxDistance=d*1.8;
+ if(reset){ctl.target.set(0,extraTop/2-.02,.08);camera.position.set(0,extraTop/2-.02,d)}}
+addEventListener('resize',()=>{const before=mode;build();if(before===mode)fitCam(false)});
+// ---------- UI ----------
+function setUi(l){const t=S2[l];document.documentElement.lang=l;$('b-share').textContent=t.share;$('sh-t').textContent=t.sh;$('s-cpl').textContent=t.copy;$('s-x').textContent=t.close;$('s-morel').textContent=t.more;document.querySelectorAll('.vids span').forEach(e=>e.textContent=l==='pl'?'Wideo':'Video')}
 const bar=$('bar');let hideT;
 function showBar(){bar.classList.remove('hide');clearTimeout(hideT);hideT=setTimeout(()=>{if(!$('share').classList.contains('on'))bar.classList.add('hide')},5000)}
-if(STATIC){bar.style.display='none';card.style.bottom='max(18px,4vmin)'}
-$('b-lang').onclick=()=>{auto=false;setLang(ORDER[(ORDER.indexOf(L)+1)%ORDER.length]);showBar()};
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,showBar));
+$('b-lang').onclick=()=>{L=ORDER[(ORDER.indexOf(curLang)+1)%ORDER.length];mode=null;curLang=L;build()};
 $('b-fs').onclick=()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||(()=>{})).call(d.documentElement)};
 if(!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen))$('b-fs').style.display='none';
-$('b-share').onclick=()=>openSheet();
-$('s-more').onclick=async()=>{const t=T[L];try{await navigator.share({title:t.t,text:t.msg,url:URL0})}catch(e){}};
+$('b-share').onclick=()=>{const t=S2[curLang],txt=t.msg+' '+URL0;
+ $('s-wa').href='https://wa.me/?text='+encodeURIComponent(txt);$('s-vb').href='viber://forward?text='+encodeURIComponent(txt);
+ $('s-ms').href='fb-messenger://share/?link='+encodeURIComponent(URL0);$('s-msg').textContent=matchMedia('(pointer:coarse)').matches?'':t.noapp;
+ $('share').classList.add('on');showBar()};
+$('s-more').onclick=async()=>{const t=S2[curLang];try{await navigator.share({title:T[curLang].title,text:t.msg,url:URL0})}catch(e){}};
 if(!navigator.share)$('s-more').style.display='none';
-function openSheet(){const t=T[L],txt=t.msg+' '+URL0;
- $('s-wa').href='https://wa.me/?text='+encodeURIComponent(txt);
- $('s-vb').href='viber://forward?text='+encodeURIComponent(txt);
- $('s-ms').href='fb-messenger://share/?link='+encodeURIComponent(URL0);
- $('s-msg').textContent=matchMedia('(pointer:coarse)').matches?'':t.noapp;
- $('share').classList.add('on');showBar()}
 $('s-x').onclick=()=>$('share').classList.remove('on');
 $('share').onclick=e=>{if(e.target.id==='share')$('share').classList.remove('on')};
-$('s-cp').onclick=async()=>{try{await navigator.clipboard.writeText(T[L].msg+' '+URL0);$('s-msg').textContent=T[L].copied}catch(e){$('s-msg').textContent=URL0}};
+$('s-cp').onclick=async()=>{try{await navigator.clipboard.writeText(S2[curLang].msg+' '+URL0);$('s-msg').textContent=S2[curLang].copied}catch(e){$('s-msg').textContent=URL0}};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('share').classList.remove('on')});
-['pointerdown','keydown'].forEach(ev=>addEventListener(ev,showBar));
-
-/* ---------- start ---------- */
-addEventListener('resize',()=>{size();fit();if(STATIC)requestAnimationFrame(draw)});
-addEventListener('orientationchange',()=>setTimeout(()=>{size();fit()},250));
-size();setLang(L,true);requestAnimationFrame(draw);
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();window.READY=1});
-if(!STATIC){showBar();setInterval(()=>{if(auto)setLang(ORDER[(ORDER.indexOf(L)+1)%ORDER.length])},4500)}
-}
+// ---------- start ----------
+await fonts();
+setUi(L);$('b-lang').textContent=L.toUpperCase();build();
+$('loading').classList.add('hide');showBar();tip(T[L].drag);setTimeout(()=>tip(null),4000);
+const clock=new THREE.Clock();let last=0;
+renderer.setAnimationLoop(()=>{const now=clock.getElapsedTime();cur.S.update(now,now-last);last=now;ctl.update();renderer.render(scene,camera)});
+window.READY=1;
 </script>
 </body>
 </html>
