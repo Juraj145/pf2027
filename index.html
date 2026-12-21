@@ -217,7 +217,7 @@ function buildScene(root,onLang,lay){const PP=lay.P,ts=lay.ts,CH=lay.H;
   const f=t<3.2?1:Math.min(1,ph/.3,(P-ph)/.3);grMat.opacity=k*f;gr.position.z=.05+k*.1;gr.position.y=cy(510)+Math.sin(t*1.3+1)*.006;gr.scale.setScalar(.85+.15*k)});
 
  // --- falling snow
- const N=(new URLSearchParams(location.search).has('film')?160:700),pos=new Float32Array(N*3),vel=new Float32Array(N);
+ const N=((q=>q.has('film')&&!q.has('fullsnow'))(new URLSearchParams(location.search))?160:700),pos=new Float32Array(N*3),vel=new Float32Array(N);
  const rnd=(a,b)=>a+Math.random()*(b-a);
  for(let i=0;i<N;i++){pos[i*3]=rnd(-.62,.62);pos[i*3+1]=rnd(-CH/2,CH/2+.1);pos[i*3+2]=rnd(0,.55);vel[i]=rnd(.03,.09)}
  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
