@@ -166,7 +166,7 @@ function buildScene(root,onLang,lay){const PP=lay.P,ts=lay.ts,CH=lay.H;
 
  // --- gifts
  const gifts=[[185,0xb71c1c,.07],[470,0x1565c0,.06],[545,0x2e7d32,.045]];
- gifts.forEach(([vx,col,s0],i)=>{const s=s0*ts,[x,gy]=PP(vx,890);const g=new THREE.Group();g.position.set(x,gy,.16);G.add(g);
+ gifts.forEach(([vx,col,s0],i)=>{const s=s0*ts*(lay.land?1:1.25),[x,gy]=PP(vx,lay.land?880:875);const g=new THREE.Group();g.position.set(lay.land?x*.92+.03:x,gy,.1+.19*ts+s*.6+i*.01);G.add(g);
   const box=new THREE.Mesh(new THREE.BoxGeometry(s,s*.8,s),new THREE.MeshStandardMaterial({color:col,roughness:.5}));box.position.y=s*.4;g.add(box);
   const gold=new THREE.MeshStandardMaterial({color:0xe0b04e,metalness:.8,roughness:.25});
   const r1=new THREE.Mesh(new THREE.BoxGeometry(s*1.02,s*.82,s*.18),gold);r1.position.y=s*.4;g.add(r1);
