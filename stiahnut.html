@@ -63,7 +63,7 @@ const items=[
  {f:'pf2027-na-vysku.mp4',type:'video/mp4',t:'Video na výšku',d:'20 s, najlepšie pre mobily · 7 MB',thumb:'pf2027-obrazok-na-vysku.jpg'},
  {f:'pf2027-na-sirku.mp4',type:'video/mp4',t:'Video na šírku',d:'20 s, pre počítače a tablety · 9 MB',thumb:'pf2027-obrazok-na-sirku.jpg'},
  {f:'pf2027-obrazok-na-vysku.jpg',type:'image/jpeg',t:'Obrázok na výšku',d:'Statická pohľadnica · 0,3 MB',thumb:'pf2027-obrazok-na-vysku.jpg'},
- {f:'pf2027-pohladnica-3d.gif',type:'image/gif',t:'Animovaný obrázok (GIF)',d:'S jedľovými vetvičkami · 2,5 MB',thumb:'pf2027-pohladnica-3d.gif'}];
+ {f:'pf2027-pohladnica-velka.gif',type:'image/gif',t:'Animovaný obrázok (GIF)',d:'S jedľovými vetvičkami · 3,6 MB',thumb:'pf2027-pohladnica-velka.gif'}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('list').innerHTML=items.map((it,i)=>`<div class="item"><img src="${esc(it.thumb)}" alt="" loading="lazy">
  <div><h2>${esc(it.t)}</h2><p>${esc(it.d)}</p><div class="btns">
