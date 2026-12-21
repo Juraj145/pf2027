@@ -264,7 +264,7 @@ function build(){L=curLang;const m=innerWidth>=innerHeight?'land':'port';if(m===
  const S=buildScene(root,l=>{curLang=l;card.material.map=tex(lay.tex+l);card.material.needsUpdate=true;$('b-lang').textContent=l.toUpperCase();setUi(l)},lay);
  cur={root,S,lay};fitCam(true)}
 function fitCam(reset){const a=innerWidth/innerHeight,lay=cur.lay,t=Math.tan(THREE.MathUtils.degToRad(20));
- const extraTop=lay.land?.13:.02;const h=lay.H+extraTop+.05,w=1.06;
+ const extraTop=(lay.land?.13:.02)+(FILM?.07:0);const h=lay.H+extraTop+(FILM?.1:.05),w=1.06;
  const d=Math.max(h/(2*t),w/(2*t*a))+.06;
  renderer.setSize(innerWidth,innerHeight);camera.aspect=a;camera.updateProjectionMatrix();
  ctl.minDistance=d*.45;ctl.maxDistance=d*1.8;
